@@ -15,7 +15,33 @@
     font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
   button{font-family:inherit;cursor:pointer}
+  :root{--inset-t:env(safe-area-inset-top,0px);--inset-r:env(safe-area-inset-right,0px);
+    --inset-b:env(safe-area-inset-bottom,0px);--inset-l:env(safe-area-inset-left,0px)}
   #app{position:fixed;inset:0;height:100dvh}
+  /* 横屏兜底（iOS 等不支持 orientation.lock）：整屏旋转 90° 按横屏比例铺满，手机横过来即可 */
+  body.land-fallback{--inset-t:env(safe-area-inset-right,0px);--inset-r:env(safe-area-inset-top,0px);
+    --inset-b:env(safe-area-inset-left,0px);
+    --inset-l:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body.land-fallback #app{left:50%;top:50%;right:auto;bottom:auto;
+    width:100vh;height:100vw;width:100dvh;height:100dvw;
+    transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
+  /* ---------- 横竖屏切换 ---------- */
+  .orient-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 2px;flex-wrap:wrap}
+  .orient-label{font-size:13px;font-weight:700;letter-spacing:.18em;color:#cfc9b8}
+  .orient-seg{display:flex;gap:3px;padding:3px;border-radius:99px;border:1px solid rgba(232,228,218,.3);
+    background:rgba(255,255,255,.05)}
+  .orient-btn{min-height:42px;padding:8px 22px;border:none;border-radius:99px;background:transparent;
+    color:#cfc9b8;font-size:15px;font-weight:900;letter-spacing:.1em}
+  .orient-btn.sel{background:#e8c872;color:#1c1710}
+  .orient-btn:active{filter:brightness(1.15)}
+  .orient-hint{text-align:center;font-size:12px;color:#8d8674;margin-top:6px;line-height:1.6;padding:0 8px}
+  #btnOrientHud{width:auto;flex:0 0 auto;padding:0 12px;font-size:13.5px;font-weight:900;letter-spacing:.08em}
+  #btnOrientHud.land-on{background:#e8c872;color:#1c1710;border-color:#e8c872}
+  #orientHint{position:absolute;left:50%;top:calc(var(--inset-t) + 64px);transform:translateX(-50%) translateY(-6px);
+    z-index:40;max-width:min(86%,460px);background:rgba(12,11,9,.94);border:1px solid rgba(232,200,114,.55);
+    color:#f3e9cf;font-size:13.5px;font-weight:700;line-height:1.55;text-align:center;
+    padding:9px 16px;border-radius:13px;opacity:0;pointer-events:none;transition:.25s}
+  #orientHint.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #game{position:absolute;inset:0;width:100%;height:100%;display:block;background:#050607}
 
   /* ---------- HUD ---------- */
@@ -252,6 +278,52 @@
     100%{transform:translateY(-4vh) rotate(180deg) scale(1.32);opacity:1}}
   @keyframes jsWhisperIn{0%{opacity:0;letter-spacing:.6em}100%{opacity:1;letter-spacing:.34em}}
   @keyframes jsTextLate{0%,52%{opacity:0}60%,100%{opacity:1}}
+  /* ---------- 横屏布局（body.land；竖屏原布局不变） ---------- */
+  body.land .hud-top{top:calc(var(--inset-t) + 6px);left:calc(var(--inset-l) + 10px);right:calc(var(--inset-r) + 10px);gap:7px}
+  body.land #objective{max-width:min(36%,330px);padding:6px 10px;border-radius:10px}
+  body.land #objective .obj-title{font-size:13.5px}
+  body.land #objective .obj-sub{font-size:11px}
+  body.land .icon-btn{width:38px;height:38px;flex-basis:38px;border-radius:10px;font-size:16px}
+  body.land #btnOrientHud{width:auto;flex:0 0 auto;padding:0 12px;font-size:13px}
+  body.land #pips{display:flex;top:calc(var(--inset-t) + 10px)}
+  body.land #timer{right:calc(var(--inset-r) + 12px);top:calc(var(--inset-t) + 50px)}
+  body.land #bars{left:calc(var(--inset-l) + 10px);bottom:calc(var(--inset-b) + 10px);width:132px;padding:6px 9px}
+  body.land #prompt{bottom:calc(var(--inset-b) + 12px);max-width:42%;white-space:normal;text-align:center;
+    font-size:13px;padding:6px 13px;line-height:1.4}
+  body.land #toast{top:calc(var(--inset-t) + 54px);width:min(54%,430px);padding:9px 13px}
+  body.land #hiddenVeil .hv-text{bottom:calc(var(--inset-b) + 96px)}
+  body.land #touchControls{right:calc(var(--inset-r) + 12px);bottom:calc(var(--inset-b) + 10px);
+    flex-direction:row;align-items:flex-end;gap:9px}
+  body.land .ctl-row{flex-direction:column;gap:8px}
+  body.land .ctl-btn{width:52px;height:52px;font-size:11.5px}
+  body.land .ctl-btn .ic{font-size:17px}
+  body.land #btnInteract{width:70px;height:70px;font-size:13.5px}
+  body.land #btnInteract .ic{font-size:22px}
+  body.land .screen{padding:calc(var(--inset-t) + 10px) calc(var(--inset-r) + 16px)
+    calc(var(--inset-b) + 16px) calc(var(--inset-l) + 16px)}
+  body.land .game-title{font-size:clamp(36px,calc(var(--lh,400px)*0.15),62px);margin-top:0}
+  body.land .game-sub{margin:4px 0 2px;font-size:12.5px}
+  body.land .game-tag{margin-top:6px;font-size:13px;line-height:1.5}
+  body.land .orient-row{margin:10px 0 0}
+  body.land .orient-btn{min-height:38px;padding:6px 20px}
+  body.land .diff-row{margin:10px 0 2px}
+  body.land .cards{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  body.land .card .scene{height:96px}
+  body.land .card-body{padding:11px 13px 13px;gap:5px}
+  body.land .card-body h2{font-size:19px}
+  body.land .start-btn{min-height:44px}
+  body.land .continue-panel{margin-top:12px;padding:12px 15px}
+  body.land .howto{margin-top:14px;padding:12px 15px}
+  body.land .panel{margin:8px auto 0;max-width:min(540px,94%);max-height:calc(var(--lh,100dvh) - 54px);
+    overflow-y:auto;padding:18px 20px}
+  body.land .panel h2{font-size:23px}
+  body.land .rank{font-size:48px}
+  body.land .panel-btns{flex-direction:row;flex-wrap:wrap;margin-top:14px}
+  body.land .p-btn{flex:1 1 150px;min-height:46px}
+  body.land #mapCanvas{width:auto;max-width:100%;max-height:calc(var(--lh,100dvh) - 228px);margin:0 auto}
+  body.land .map-legend{margin-top:7px;gap:10px}
+  body.land #jumpscare svg{height:min(calc(var(--lh,100dvh)*0.94),92vw)}
+  body.land #jumpscare .scream-text{bottom:5%}
   @media (prefers-reduced-motion:reduce){
     #jumpscare .face-layer,#jumpscare .hands svg,#jumpscare .scream-text{animation:none!important;opacity:1}
     #jumpscare .whisper-text{animation:none!important;opacity:1}
@@ -271,6 +343,7 @@
       </div>
       <div class="hud-spacer"></div>
       <button class="icon-btn" id="btnMap" aria-label="查看地图">🗺</button>
+      <button class="icon-btn" id="btnOrientHud" aria-label="切换横屏或竖屏">横屏</button>
       <button class="icon-btn" id="btnSound" aria-label="声音开关">🔊</button>
       <button class="icon-btn" id="btnPause" aria-label="暂停">⏸</button>
     </div>
@@ -288,6 +361,7 @@
   </div>
 
   <div id="joyBase"><div id="joyKnob"></div></div>
+  <div id="orientHint" role="status"></div>
 
   <div id="touchControls">
     <div class="ctl-row">
@@ -303,6 +377,15 @@
       <h1 class="game-title">别<span class="red">回头</span></h1>
       <div class="game-sub">三 张 地 图 · 恐 怖 逃 生</div>
       <p class="game-tag">你只有一支手电。找到关键物品，躲开巡逻的它，活着走出去。<br>听见心跳变快的时候——千万别回头。</p>
+
+      <div class="orient-row">
+        <span class="orient-label">屏幕方向</span>
+        <div class="orient-seg" id="orientSeg">
+          <button class="orient-btn sel" id="btnOrientPortrait">竖屏</button>
+          <button class="orient-btn" id="btnOrientLandscape">横屏</button>
+        </div>
+      </div>
+      <div class="orient-hint" id="orientHintMenu">手机横过来视野更宽；点「横屏」进入，游戏里右上角也能随时切回竖屏。</div>
 
       <div class="diff-row" id="diffRow">
         <button class="diff-btn" data-diff="easy">简单</button>
@@ -335,6 +418,7 @@
           <div><b>门</b>：亮色门框、门板和门缝光带就是门洞，靠近时门板会自己推开；带大锁头的是出口，集齐物品才能开。它巡逻时会随机改道、进房间查看，别以为它只走固定路线。</div>
           <div><b>心跳</b>：它越近心跳越快、屏幕越红。被追时绕房间跑，别跑进死胡同。</div>
           <div><b>交互</b>：靠近物品 / 柜子 / 出口点大按钮；电脑按 E 或空格。F 手电，C 潜行。</div>
+          <div><b>横屏</b>：选关界面、游戏右上角或暂停里点「横屏」切换，视野更宽；再点「竖屏」切回。选择会记住，下次打开点一下即可进入。</div>
           <div><b>存档</b>：进度会自动保存在本机浏览器，刷新或关掉重开同一链接，点「继续游戏」就能接着逃；通关成绩按地图和难度分别记录。</div>
         </div>
       </div>
@@ -351,6 +435,7 @@
       <p id="pauseInfo"></p>
       <div class="panel-btns">
         <button class="p-btn primary" id="btnResume">继续逃生</button>
+        <button class="p-btn" id="btnOrientPause">切换到横屏</button>
         <button class="p-btn" id="btnRestart">重新开始本图</button>
         <button class="p-btn" id="btnQuit">回到选关</button>
       </div>
@@ -418,13 +503,24 @@
 /* ============================== 基础 ============================== */
 var TILE=64;
 var canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-var VW=0,VH=0,DPR=1;
+var VW=0,VH=0,DPR=1,VIEW=1; /* VIEW：横屏视野缩放（<1 看得更宽） */
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2);
-  VW=window.innerWidth;VH=window.innerHeight;
+  /* 横屏兜底旋转时，逻辑宽高与物理屏幕互换 */
+  if(document.body&&document.body.classList.contains('land-fallback')){
+    VW=window.innerHeight;VH=window.innerWidth;
+  }else{
+    VW=window.innerWidth;VH=window.innerHeight;
+  }
+  VIEW=(document.body&&document.body.classList.contains('land')&&VH<620)
+    ?clamp(VH/540,0.75,1):1;
+  document.documentElement.style.setProperty('--lw',VW+'px');
+  document.documentElement.style.setProperty('--lh',VH+'px');
   canvas.width=Math.round(VW*DPR);canvas.height=Math.round(VH*DPR);
 }
-window.addEventListener('resize',resize);resize();
+window.addEventListener('resize',function(){updateLayout()});
+window.addEventListener('orientationchange',function(){setTimeout(updateLayout,60)});
+resize();
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
 function dist(ax,ay,bx,by){var dx=ax-bx,dy=ay-by;return Math.sqrt(dx*dx+dy*dy)}
 function angDiff(a,b){var d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d}
@@ -790,7 +886,7 @@ function defaultSave(){
       best:{easy:null,normal:null,hard:null}};
   });
   return{version:SAVE_VERSION,
-    settings:{difficulty:'normal',muted:false},
+    settings:{difficulty:'normal',muted:false,orientation:'portrait'},
     records:rec,progress:null,lastJump:null};
 }
 function sanitizeBest(v){
@@ -846,6 +942,8 @@ function sanitizeSave(raw){
   if(isObj(raw.settings)){
     if(DIFFS[raw.settings.difficulty])save.settings.difficulty=raw.settings.difficulty;
     save.settings.muted=!!raw.settings.muted;
+    /* 横竖屏偏好（旧存档没有此字段时默认竖屏，其它数据不受影响） */
+    save.settings.orientation=raw.settings.orientation==='landscape'?'landscape':'portrait';
   }
   if(isObj(raw.records)){
     MAPS.forEach(function(def){
@@ -883,6 +981,9 @@ function loadSave(){
 var SAVE=loadSave();
 var difficulty=SAVE.settings.difficulty;
 muted=!!SAVE.settings.muted;
+var orientPref=SAVE.settings.orientation==='landscape'?'landscape':'portrait';
+var orientActive=false;   /* 横屏布局已生效（锁定横屏或 CSS 兜底） */
+var orientPending=false;  /* 正在尝试全屏+锁定，暂不启用兜底旋转 */
 var saveWritable=true;
 function setSaveStatus(text){var el=$('saveStatus');if(el)el.textContent=text}
 function persistSave(){
@@ -903,6 +1004,7 @@ function persistSave(){
 function saveSettings(){
   SAVE.settings.difficulty=difficulty;
   SAVE.settings.muted=muted;
+  SAVE.settings.orientation=orientPref;
   persistSave();
 }
 function applySettingsUI(){
@@ -910,6 +1012,7 @@ function applySettingsUI(){
   for(var i=0;i<btns.length;i++)btns[i].classList.toggle('sel',btns[i].dataset.diff===difficulty);
   $('diffNote').textContent=DIFFS[difficulty].note;
   $('btnSound').textContent=muted?'🔇':'🔊';
+  updateOrientUI();
 }
 function saveProgress(){
   if(!G||G.over)return false;
@@ -988,6 +1091,7 @@ var screen='menu';
 var lastTs=0;
 
 function newGame(mapIdx,restore){
+  maybeAutoLandscape(); /* 已保存横屏偏好时，借开始游戏的点按手势真正锁定 */
   var def=MAPS[mapIdx],built=def.build(),b=built.b;
   if(restore&&DIFFS[restore.difficulty]){difficulty=restore.difficulty;applySettingsUI()}
   G={
@@ -1244,21 +1348,30 @@ window.addEventListener('keydown',function(e){
 window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false});
 
 var joy={active:false,id:null,ox:0,oy:0,dx:0,dy:0,mag:0};
+/* 兜底旋转时把物理触点换算成逻辑（横屏）坐标，摇杆方向与画面一致 */
+function toLogical(cx,cy){
+  if(document.body.classList.contains('land-fallback')){
+    return{x:VW/2+(cy-window.innerHeight/2),y:VH/2-(cx-window.innerWidth/2)};
+  }
+  return{x:cx,y:cy};
+}
 var app=$('app');
 app.addEventListener('pointerdown',function(e){
   initAudio();
   if(screen!=='game'||!G||G.over)return;
   if(e.target.closest('button')||e.target.closest('.screen'))return;
   if(joy.active)return;
-  joy.active=true;joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;joy.dx=0;joy.dy=0;joy.mag=0;
+  var pt=toLogical(e.clientX,e.clientY);
+  joy.active=true;joy.id=e.pointerId;joy.ox=pt.x;joy.oy=pt.y;joy.dx=0;joy.dy=0;joy.mag=0;
   var base=$('joyBase');
-  base.style.display='block';base.style.left=e.clientX+'px';base.style.top=e.clientY+'px';
+  base.style.display='block';base.style.left=pt.x+'px';base.style.top=pt.y+'px';
   $('joyKnob').style.transform='translate(0,0)';
   base.classList.remove('sprint');
 });
 app.addEventListener('pointermove',function(e){
   if(!joy.active||e.pointerId!==joy.id)return;
-  var dx=e.clientX-joy.ox,dy=e.clientY-joy.oy;
+  var pt=toLogical(e.clientX,e.clientY);
+  var dx=pt.x-joy.ox,dy=pt.y-joy.oy;
   var d=Math.sqrt(dx*dx+dy*dy),max=52;
   if(d>max){dx=dx/d*max;dy=dy/d*max;d=max}
   joy.dx=dx/max;joy.dy=dy/max;joy.mag=d/max;
@@ -2191,15 +2304,16 @@ function render(t){
   var lookY=p.hidden?p.y:p.y+Math.sin(p.dir)*46;
   G.cam.x+=(lookX-G.cam.x)*0.09;G.cam.y+=(lookY-G.cam.y)*0.09;
   var mapW=G.b.w*TILE,mapH=G.b.h*TILE;
-  var camX=mapW<=VW?mapW/2:clamp(G.cam.x,VW/2-40,mapW-VW/2+40);
-  var camY=mapH<=VH?mapH/2:clamp(G.cam.y,VH/2-40,mapH-VH/2+40);
+  var viewW=VW/VIEW,viewH=VH/VIEW; /* 横屏 VIEW<1，看到的世界更宽 */
+  var camX=mapW<=viewW?mapW/2:clamp(G.cam.x,viewW/2-40,mapW-viewW/2+40);
+  var camY=mapH<=viewH?mapH/2:clamp(G.cam.y,viewH/2-40,mapH-viewH/2+40);
   var shakeX=0,shakeY=0;
   if(G.cam.shake>0.2){shakeX=(Math.random()-0.5)*G.cam.shake;shakeY=(Math.random()-0.5)*G.cam.shake;G.cam.shake*=0.88}
-  var ox=VW/2-camX+shakeX,oy=VH/2-camY+shakeY;
-  ctx.save();ctx.translate(ox,oy);
+  var ox=VW/2-camX*VIEW+shakeX,oy=VH/2-camY*VIEW+shakeY;
+  ctx.save();ctx.translate(ox,oy);ctx.scale(VIEW,VIEW);
   /* 地板 */
-  var x0=Math.max(0,Math.floor((camX-VW/2)/TILE)-1),x1=Math.min(G.b.w-1,Math.ceil((camX+VW/2)/TILE)+1);
-  var y0=Math.max(0,Math.floor((camY-VH/2)/TILE)-1),y1=Math.min(G.b.h-1,Math.ceil((camY+VH/2)/TILE)+1);
+  var x0=Math.max(0,Math.floor((camX-viewW/2)/TILE)-1),x1=Math.min(G.b.w-1,Math.ceil((camX+viewW/2)/TILE)+1);
+  var y0=Math.max(0,Math.floor((camY-viewH/2)/TILE)-1),y1=Math.min(G.b.h-1,Math.ceil((camY+viewH/2)/TILE)+1);
   for(var ty=y0;ty<=y1;ty++)for(var tx=x0;tx<=x1;tx++){
     ctx.fillStyle=((tx+ty)%2===0)?th.floorA:th.floorB;
     ctx.fillRect(tx*TILE,ty*TILE,TILE,TILE);
@@ -2251,7 +2365,7 @@ function render(t){
   drawShadowFigure(t);
   /* 墙体（伪 2.5D） */
   G.b.walls.forEach(function(w){
-    if(w.x+w.w<camX-VW/2-80||w.x>camX+VW/2+80||w.y+w.h<camY-VH/2-80||w.y>camY+VH/2+80)return;
+    if(w.x+w.w<camX-viewW/2-80||w.x>camX+viewW/2+80||w.y+w.h<camY-viewH/2-80||w.y>camY+viewH/2+80)return;
     ctx.fillStyle=th.wallEdge;
     ctx.fillRect(w.x,w.y+10,w.w,w.h);
     ctx.fillStyle=th.wall;
@@ -2320,12 +2434,12 @@ function render(t){
   dc.fillStyle=blackout?'rgba(2,3,4,0.985)':'rgba(3,4,6,0.93)';
   dc.fillRect(0,0,VW,VH);
   dc.globalCompositeOperation='destination-out';
-  var psx=p.x+ox,psy=p.y+oy;
+  var psx=p.x*VIEW+ox,psy=p.y*VIEW+oy;
   var flick=1;
   if(p.light&&p.battery<22)flick=0.72+Math.random()*0.4;
   if(G.blackout>0)flick*=0.35+Math.random()*0.5;
   /* 身边微光 */
-  var ambR=p.hidden?120:(p.light?185:118);
+  var ambR=(p.hidden?120:(p.light?185:118))*VIEW;
   var g1=dc.createRadialGradient(psx,psy,10,psx,psy,ambR);
   g1.addColorStop(0,'rgba(0,0,0,'+(p.light?0.96:0.82)+')');
   g1.addColorStop(0.65,'rgba(0,0,0,0.55)');
@@ -2333,8 +2447,8 @@ function render(t){
   dc.fillStyle=g1;dc.beginPath();dc.arc(psx,psy,ambR,0,Math.PI*2);dc.fill();
   /* 手电光锥 */
   if(p.light&&!p.hidden){
-    var coneLen=(300+p.battery*0.9)*flick;
-    var fx=psx+Math.cos(p.dir)*26,fy=psy+Math.sin(p.dir)*26;
+    var coneLen=(300+p.battery*0.9)*flick*VIEW;
+    var fx=psx+Math.cos(p.dir)*26*VIEW,fy=psy+Math.sin(p.dir)*26*VIEW;
     var g2=dc.createRadialGradient(fx,fy,8,fx,fy,coneLen);
     g2.addColorStop(0,'rgba(0,0,0,0.97)');
     g2.addColorStop(0.55,'rgba(0,0,0,0.82)');
@@ -2347,25 +2461,25 @@ function render(t){
   /* 灯笼 / 蜡烛 / 出口微光 */
   G.b.decors.forEach(function(d){
     if(d.type!=='lantern'&&d.type!=='candle')return;
-    var sx=d.x+ox,sy=d.y+oy;
+    var sx=d.x*VIEW+ox,sy=d.y*VIEW+oy;
     if(sx<-160||sx>VW+160||sy<-160||sy>VH+160)return;
-    var rr2=d.type==='lantern'?128:78;
+    var rr2=(d.type==='lantern'?128:78)*VIEW;
     var gg=dc.createRadialGradient(sx,sy,4,sx,sy,rr2);
     gg.addColorStop(0,'rgba(0,0,0,0.72)');gg.addColorStop(1,'rgba(0,0,0,0)');
     dc.fillStyle=gg;dc.beginPath();dc.arc(sx,sy,rr2,0,Math.PI*2);dc.fill();
   });
-  var esx=ex.x+ex.w/2+ox,esy=ex.y+ex.h/2+oy;
+  var esx=(ex.x+ex.w/2)*VIEW+ox,esy=(ex.y+ex.h/2)*VIEW+oy;
   if(esx>-200&&esx<VW+200&&esy>-200&&esy<VH+200){
-    var ge=dc.createRadialGradient(esx,esy,6,esx,esy,150);
+    var ge=dc.createRadialGradient(esx,esy,6,esx,esy,150*VIEW);
     ge.addColorStop(0,'rgba(0,0,0,'+(ready?0.8:0.45)+')');ge.addColorStop(1,'rgba(0,0,0,0)');
-    dc.fillStyle=ge;dc.beginPath();dc.arc(esx,esy,150,0,Math.PI*2);dc.fill();
+    dc.fillStyle=ge;dc.beginPath();dc.arc(esx,esy,150*VIEW,0,Math.PI*2);dc.fill();
   }
   ctx.drawImage(darkCanvas,0,0,VW,VH);
   /* 手电暖色光晕 */
   if(p.light&&!p.hidden){
     ctx.save();ctx.globalCompositeOperation='lighter';
-    var fx2=psx+Math.cos(p.dir)*26,fy2=psy+Math.sin(p.dir)*26;
-    var coneLen2=(300+p.battery*0.9)*flick;
+    var fx2=psx+Math.cos(p.dir)*26*VIEW,fy2=psy+Math.sin(p.dir)*26*VIEW;
+    var coneLen2=(300+p.battery*0.9)*flick*VIEW;
     var gw=ctx.createRadialGradient(fx2,fy2,8,fx2,fy2,coneLen2);
     gw.addColorStop(0,'rgba(255,214,140,0.20)');
     gw.addColorStop(0.6,'rgba(255,196,110,0.07)');
@@ -2380,7 +2494,7 @@ function render(t){
   ctx.save();
   G.b.items.forEach(function(it){
     if(it.got)return;
-    var sx=it.x+ox,sy=it.y+oy;
+    var sx=it.x*VIEW+ox,sy=it.y*VIEW+oy;
     if(sx<-40||sx>VW+40||sy<-40||sy>VH+40)return;
     var tw=0.55+Math.sin(t*3.4+it.x)*0.45;
     ctx.fillStyle='rgba(255,217,122,'+(0.85*tw)+')';
@@ -2390,7 +2504,7 @@ function render(t){
     ctx.moveTo(sx-9,sy-16);ctx.lineTo(sx+9,sy-16);
     ctx.moveTo(sx,sy-25);ctx.lineTo(sx,sy-7);ctx.stroke();
   });
-  var msx=m.x+ox,msy=m.y+oy;
+  var msx=m.x*VIEW+ox,msy=m.y*VIEW+oy;
   var md=dist(m.x,m.y,p.x,p.y);
   if(md<560&&msx>-60&&msx<VW+60&&msy>-60&&msy<VH+60){
     var eyeA=clamp(1-md/560,0,1)*(m.state==='chase'?1:0.75);
@@ -2408,13 +2522,13 @@ function render(t){
     var dcx=d.x+(horiz?d.w/2:TILE/2),dcy=d.y+(horiz?TILE/2:d.w/2);
     var dd=dist(dcx,dcy,p.x,p.y);
     if(dd>470)return;
-    var sx=dcx+ox,sy=dcy+oy;
+    var sx=dcx*VIEW+ox,sy=dcy*VIEW+oy;
     if(sx<-70||sx>VW+70||sy<-70||sy>VH+70)return;
     var a=clamp(1-dd/470,0,1)*0.75;
     ctx.strokeStyle='rgba(255,217,140,'+a+')';ctx.lineWidth=3.4;ctx.lineCap='round';
     ctx.beginPath();
-    if(horiz){ctx.moveTo(sx-d.w/2+7,sy);ctx.lineTo(sx+d.w/2-7,sy)}
-    else{ctx.moveTo(sx,sy-d.w/2+7);ctx.lineTo(sx,sy+d.w/2-7)}
+    if(horiz){ctx.moveTo(sx-(d.w/2-7)*VIEW,sy);ctx.lineTo(sx+(d.w/2-7)*VIEW,sy)}
+    else{ctx.moveTo(sx,sy-(d.w/2-7)*VIEW);ctx.lineTo(sx,sy+(d.w/2-7)*VIEW)}
     ctx.stroke();
   });
   if(!ready&&esx>-80&&esx<VW+80&&esy>-80&&esy<VH+80){
@@ -2438,7 +2552,7 @@ function render(t){
     if(ad>240){
       var aa=Math.atan2(esy-psy,esx-psx);
       var ax=clamp(psx+Math.cos(aa)*Math.min(VW,VH)*0.36,44,VW-44);
-      var ay=clamp(psy+Math.sin(aa)*Math.min(VW,VH)*0.36,90,VH-170);
+      var ay=clamp(psy+Math.sin(aa)*Math.min(VW,VH)*0.36,64,VH-(document.body.classList.contains('land')?96:170));
       arrow.style.display='flex';
       arrow.style.left=ax+'px';arrow.style.top=ay+'px';
       arrow.style.transform='rotate('+aa+'rad)';
@@ -2556,9 +2670,122 @@ function renderCards(){
     wrap.appendChild(card);
   });
 }
+/* ============================== 横竖屏切换 ==============================
+   优先 requestFullscreen + screen.orientation.lock('landscape')；
+   不支持锁定（iOS Safari / 内嵌浏览器拒绝）时用 CSS 旋转兜底，
+   画面按横屏比例铺满，提示把手机横过来。偏好存入存档 settings。 */
+var orientHintTimer=0;
+function isTouchLike(){
+  return !!((window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window));
+}
+function showOrientHint(text,ms){
+  var el=$('orientHint');if(!el)return;
+  el.textContent=text;el.classList.add('show');
+  clearTimeout(orientHintTimer);
+  orientHintTimer=setTimeout(function(){el.classList.remove('show')},ms||3400);
+}
+function updateOrientUI(){
+  var land=orientPref==='landscape';
+  var bp=$('btnOrientPortrait'),bl=$('btnOrientLandscape');
+  if(bp)bp.classList.toggle('sel',!land);
+  if(bl)bl.classList.toggle('sel',land);
+  var hud=$('btnOrientHud');
+  if(hud){
+    hud.textContent=orientActive?'竖屏':'横屏';
+    hud.classList.toggle('land-on',!!orientActive);
+    hud.setAttribute('aria-label',orientActive?'切回竖屏':'切换到横屏');
+  }
+  var pause=$('btnOrientPause');
+  if(pause)pause.textContent=orientActive?'📱 切换到竖屏':'📱 切换到横屏';
+  var hint=$('orientHintMenu');
+  if(hint){
+    if(orientActive&&document.body.classList.contains('land-fallback'))
+      hint.textContent='已是横屏布局：把手机横过来握持即可。再点「竖屏」切回。';
+    else if(orientActive)
+      hint.textContent='横屏中，视野更宽。再点「竖屏」切回竖屏。';
+    else if(land)
+      hint.textContent='已记住横屏偏好：点一下「横屏」或开始游戏即可进入（浏览器需要一次点按才能锁定方向）。';
+    else
+      hint.textContent='手机横过来视野更宽；点「横屏」进入，游戏里右上角也能随时切回竖屏。';
+  }
+}
+function updateLayout(){
+  var naturalLand=window.innerWidth>window.innerHeight;
+  /* 已进入横屏，或手机已物理横置（触屏短边）时用横屏排版；桌面不受影响 */
+  var land=!!orientActive||(naturalLand&&isTouchLike()&&window.innerHeight<=620);
+  var fallback=!!orientActive&&!naturalLand&&!orientPending;
+  document.body.classList.toggle('land',land);
+  document.body.classList.toggle('land-fallback',fallback);
+  if(typeof joy!=='undefined'&&joy&&joy.active)hideJoystick();
+  resize();
+  updateOrientUI();
+}
+function settleLandscape(){
+  orientPending=false;
+  updateLayout();
+  if(orientActive&&document.body.classList.contains('land-fallback'))
+    showOrientHint('已切换横屏布局，请把手机横过来握持。再点右上角「竖屏」可切回。',4200);
+  else if(orientActive)
+    showOrientHint('已切换横屏，视野更宽。再点右上角「竖屏」可切回。',2600);
+}
+function enterLandscape(){
+  orientPref='landscape';
+  saveSettings();
+  if(orientActive){updateLayout();return}
+  orientActive=true;
+  var el=document.documentElement;
+  var canFs=!!(el.requestFullscreen||el.webkitRequestFullscreen);
+  var canLock=!!(window.screen&&screen.orientation&&screen.orientation.lock);
+  if(!canFs&&!canLock){orientPending=false;settleLandscape();return}
+  orientPending=true;
+  updateLayout();
+  var settled=false;
+  var settle=function(){if(!settled){settled=true;settleLandscape()}};
+  setTimeout(settle,900); /* 锁定迟迟不生效就启用 CSS 兜底，不白屏不报错 */
+  var doLock=function(){
+    if(!canLock){settle();return}
+    try{
+      var lp=screen.orientation.lock('landscape');
+      if(lp&&lp.then)lp.then(settle).catch(settle);
+      else settle();
+    }catch(e){settle()}
+  };
+  if(document.fullscreenElement||document.webkitFullscreenElement){doLock();return}
+  try{
+    var fp=el.requestFullscreen?el.requestFullscreen():el.webkitRequestFullscreen();
+    if(fp&&fp.then)fp.then(doLock).catch(function(){doLock()});
+    else setTimeout(doLock,60);
+  }catch(e){doLock()}
+}
+function exitLandscape(){
+  orientPref='portrait';
+  saveSettings();
+  orientActive=false;orientPending=false;
+  updateLayout();
+  try{if(window.screen&&screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  try{
+    if(document.fullscreenElement&&document.exitFullscreen){
+      var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});
+    }else if(document.webkitFullscreenElement&&document.webkitExitFullscreen){
+      document.webkitExitFullscreen();
+    }
+  }catch(e){}
+  setTimeout(updateLayout,350);
+  showOrientHint('已切回竖屏。',1800);
+}
+function toggleOrientation(){
+  if(orientActive)exitLandscape();else enterLandscape();
+}
+function maybeAutoLandscape(){
+  if(orientPref==='landscape'&&!orientActive)enterLandscape();
+}
+document.addEventListener('fullscreenchange',function(){setTimeout(updateLayout,60)});
+document.addEventListener('webkitfullscreenchange',function(){setTimeout(updateLayout,60)});
+
 renderCards();
 renderContinue();
 applySettingsUI();
+updateLayout();
 
 /* ============================== 按钮绑定 ============================== */
 $('diffRow').addEventListener('click',function(e){
@@ -2591,6 +2818,9 @@ $('btnClearSave').addEventListener('click',function(){
       try{window.localStorage.removeItem(SAVE_KEY)}catch(e){}
       SAVE=defaultSave();
       difficulty='normal';muted=false;
+      orientPref='portrait';orientActive=false;orientPending=false;updateLayout();
+      try{if(window.screen&&screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+      try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}
       if(masterGain)masterGain.gain.value=0.9;
       applySettingsUI();renderCards();renderContinue();
       setSaveStatus('存档已清除 · 开始新局后会自动重新存档');
@@ -2626,6 +2856,12 @@ function quitToMenu(){
   renderCards();renderContinue();showScreen('menu');
 }
 $('btnPause').addEventListener('click',function(){initAudio();pauseGame()});
+$('btnOrientHud').addEventListener('click',function(e){e.stopPropagation();toggleOrientation()});
+$('btnOrientPause').addEventListener('click',function(){toggleOrientation()});
+$('btnOrientLandscape').addEventListener('click',function(){if(!orientActive)enterLandscape()});
+$('btnOrientPortrait').addEventListener('click',function(){
+  if(orientActive||orientPref==='landscape')exitLandscape();
+});
 $('btnResume').addEventListener('click',resumeGame);
 $('btnRestart').addEventListener('click',function(){newGame(G.mapIdx)});
 $('btnQuit').addEventListener('click',quitToMenu);
