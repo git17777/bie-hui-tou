@@ -178,17 +178,84 @@
   .map-legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:#b9b2a2;margin-top:10px;flex-wrap:wrap}
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
-  #jumpscare{position:absolute;inset:0;z-index:30;display:none;background:#000;overflow:hidden}
+  #jumpscare{position:absolute;inset:0;z-index:30;display:none;background:#000;overflow:hidden;cursor:pointer}
   #jumpscare.on{display:block}
-  #jumpscare .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:shake .07s infinite}
-  #jumpscare svg{height:min(92vh,92vw);width:auto}
-  #jumpscare .scream-text{position:absolute;left:0;right:0;bottom:9%;text-align:center;
+  #jumpscare .face{position:absolute;inset:0}
+  #jumpscare .face-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
+  #jumpscare svg{height:min(92vh,92vw);width:auto;flex:none}
+  #jumpscare .layer-b,#jumpscare .layer-c{display:none}
+  #jumpscare .scream-text{position:absolute;left:0;right:0;bottom:9%;text-align:center;z-index:5;
     font-family:"Ma Shan Zheng",serif;font-size:clamp(34px,9vw,58px);color:#e5484d;letter-spacing:.14em;
     text-shadow:0 0 30px rgba(229,72,77,.8)}
-  @keyframes shake{0%{transform:translate(0,0) scale(1.02)}25%{transform:translate(-9px,6px) scale(1.06) rotate(-1deg)}
-    50%{transform:translate(8px,-7px) scale(1.03)}75%{transform:translate(-6px,-5px) scale(1.07) rotate(1deg)}
-    100%{transform:translate(7px,8px) scale(1.04)}}
-  @media (prefers-reduced-motion:reduce){#jumpscare .face{animation:none}}
+  #jumpscare .whisper-text{position:absolute;left:0;right:0;top:12%;text-align:center;z-index:5;opacity:0;
+    font-family:"Noto Serif SC",serif;font-size:clamp(17px,4.6vw,24px);color:rgba(232,228,218,.85);letter-spacing:.34em}
+  #jumpscare .skip-hint{position:absolute;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+    z-index:6;font-size:12px;color:rgba(232,228,218,.45);letter-spacing:.18em}
+  #jumpscare .hands{position:absolute;inset:0;z-index:4;display:none;pointer-events:none}
+  #jumpscare .hands svg{position:absolute;bottom:-4vh;height:min(58vh,80vw);width:auto}
+  #jumpscare .hands .hand-l{left:-6vw;transform:scaleX(-1)}
+  #jumpscare .hands .hand-r{right:-6vw}
+  /* 0 正脸猛冲 */
+  #jumpscare.js-0 .layer-a{animation:jsRush .55s cubic-bezier(.16,1.4,.3,1) both,shake .09s .5s infinite}
+  /* 1 侧脸贴近（.flip 从另一侧来） */
+  #jumpscare.js-1 .layer-a{animation:jsSide .5s cubic-bezier(.2,1.2,.3,1) both}
+  #jumpscare.js-1.flip .layer-a{animation-name:jsSideFlip}
+  /* 2 眼睛特写 / 3 嘴部特写：裁切放大后缓慢逼近 */
+  #jumpscare.js-2 .layer-a{animation:jsClose 1.25s ease-out both}
+  #jumpscare.js-3 .layer-a{animation:jsClose 1.25s ease-out both}
+  /* 4 双手扒屏 */
+  #jumpscare.js-4 .layer-a{animation:jsRush .7s ease-out both}
+  #jumpscare.js-4 .hands{display:block}
+  #jumpscare.js-4 .hand-l{animation:jsHandL .45s .18s cubic-bezier(.2,1.3,.3,1) both}
+  #jumpscare.js-4 .hand-r{animation:jsHandR .45s .26s cubic-bezier(.2,1.3,.3,1) both}
+  /* 5 故障撕裂：三层错位切片，低频跳动不强闪 */
+  #jumpscare.js-5 .layer-a{animation:jsGlitchA 1.15s steps(1,end) both}
+  #jumpscare.js-5 .layer-b{display:flex;clip-path:inset(18% 0 52% 0);opacity:.75;filter:hue-rotate(70deg) saturate(1.6);
+    animation:jsGlitchB 1.15s steps(1,end) both}
+  #jumpscare.js-5 .layer-c{display:flex;clip-path:inset(58% 0 14% 0);opacity:.7;filter:hue-rotate(-60deg) saturate(1.5);
+    animation:jsGlitchC 1.15s steps(1,end) both}
+  /* 6 黑屏静默半秒再贴脸 */
+  #jumpscare.js-6 .layer-a{animation:jsBlackout 1.5s steps(1,end) both}
+  #jumpscare.js-6 .scream-text{animation:jsTextLate 1.5s steps(1,end) both}
+  #jumpscare.js-6 .whisper-text{animation:jsWhisperIn .5s .08s ease-out both}
+  /* 7 低语文字 + 脸从暗处浮现 */
+  #jumpscare.js-7 .layer-a{animation:jsFadeIn 1.3s ease-out both}
+  #jumpscare.js-7 .whisper-text{animation:jsWhisperIn .45s .05s ease-out both}
+  #jumpscare.js-7 .scream-text{animation:jsTextLate 1.3s steps(1,end) both}
+  /* 8 倒脸从上方垂下 */
+  #jumpscare.js-8 .layer-a{animation:jsDrop .65s cubic-bezier(.3,1.25,.4,1) both}
+  @keyframes shake{0%{transform:translate(0,0) scale(1.04)}25%{transform:translate(-8px,5px) scale(1.07) rotate(-1deg)}
+    50%{transform:translate(7px,-6px) scale(1.05)}75%{transform:translate(-5px,-4px) scale(1.08) rotate(1deg)}
+    100%{transform:translate(6px,7px) scale(1.06)}}
+  @keyframes jsRush{0%{transform:scale(.42);opacity:.35}55%{opacity:1}100%{transform:scale(1.22);opacity:1}}
+  @keyframes jsSide{0%{transform:translateX(-62vw) rotate(-14deg) scale(1.35);opacity:.4}
+    100%{transform:translateX(-9vw) rotate(-5deg) scale(1.5);opacity:1}}
+  @keyframes jsSideFlip{0%{transform:translateX(62vw) rotate(14deg) scale(1.35);opacity:.4}
+    100%{transform:translateX(9vw) rotate(5deg) scale(1.5);opacity:1}}
+  @keyframes jsClose{0%{transform:scale(1.05);opacity:.55}100%{transform:scale(1.34);opacity:1}}
+  @keyframes jsHandL{0%{transform:scaleX(-1) translateY(46vh) rotate(9deg);opacity:0}
+    100%{transform:scaleX(-1) translateY(0) rotate(0);opacity:1}}
+  @keyframes jsHandR{0%{transform:translateY(46vh) rotate(-9deg);opacity:0}
+    100%{transform:translateY(0) rotate(0);opacity:1}}
+  @keyframes jsGlitchA{0%,18%{transform:translateX(0);opacity:1}24%{transform:translateX(-14px)}
+    30%{transform:translateX(9px)}44%,62%{transform:translateX(0) scale(1.12)}70%{transform:translateX(16px) scale(1.14)}
+    78%,100%{transform:translateX(0) scale(1.18)}}
+  @keyframes jsGlitchB{0%,20%{transform:translateX(0)}27%{transform:translateX(38px)}36%{transform:translateX(-22px)}
+    48%,66%{transform:translateX(12px)}74%{transform:translateX(-40px)}84%,100%{transform:translateX(6px)}}
+  @keyframes jsGlitchC{0%,22%{transform:translateX(0)}29%{transform:translateX(-34px)}40%{transform:translateX(20px)}
+    52%,68%{transform:translateX(-10px)}76%{transform:translateX(36px)}86%,100%{transform:translateX(-5px)}}
+  @keyframes jsBlackout{0%,38%{opacity:0;transform:scale(1.05)}42%{opacity:1;transform:scale(1.28)}
+    100%{opacity:1;transform:scale(1.2)}}
+  @keyframes jsFadeIn{0%{opacity:0;transform:scale(1.02);filter:brightness(.25)}
+    55%{opacity:.75;filter:brightness(.6)}100%{opacity:1;transform:scale(1.18);filter:brightness(1)}}
+  @keyframes jsDrop{0%{transform:translateY(-78vh) rotate(168deg) scale(1.15);opacity:.5}
+    100%{transform:translateY(-4vh) rotate(180deg) scale(1.32);opacity:1}}
+  @keyframes jsWhisperIn{0%{opacity:0;letter-spacing:.6em}100%{opacity:1;letter-spacing:.34em}}
+  @keyframes jsTextLate{0%,52%{opacity:0}60%,100%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    #jumpscare .face-layer,#jumpscare .hands svg,#jumpscare .scream-text{animation:none!important;opacity:1}
+    #jumpscare .whisper-text{animation:none!important;opacity:1}
+  }
 </style>
 </head>
 <body>
@@ -264,7 +331,8 @@
           <div><b>移动</b>：手指按住任意空白处出现摇杆，推满 = 疾跑；电脑用 WASD / 方向键，Shift 疾跑。</div>
           <div><b>手电</b>：照亮前方但耗电，捡电池补充。关掉手电更难被发现，电量低时会闪烁。</div>
           <div><b>潜行</b>：蹲下走几乎没声音；疾跑最快，但它隔着走廊都听得见。</div>
-          <div><b>躲藏</b>：靠近柜子点「躲藏」钻进去屏住呼吸——但别当着它的面钻。</div>
+          <div><b>躲藏</b>：靠近柜子点「躲藏」钻进去屏住呼吸——但别当着它的面钻。出来会落在柜子旁的空地上，能立刻跑。</div>
+          <div><b>门</b>：亮色门框、门板和门缝光带就是门洞，靠近时门板会自己推开；带大锁头的是出口，集齐物品才能开。它巡逻时会随机改道、进房间查看，别以为它只走固定路线。</div>
           <div><b>心跳</b>：它越近心跳越快、屏幕越红。被追时绕房间跑，别跑进死胡同。</div>
           <div><b>交互</b>：靠近物品 / 柜子 / 出口点大按钮；电脑按 E 或空格。F 手电，C 潜行。</div>
           <div><b>存档</b>：进度会自动保存在本机浏览器，刷新或关掉重开同一链接，点「继续游戏」就能接着逃；通关成绩按地图和难度分别记录。</div>
@@ -297,6 +365,7 @@
       <div class="map-legend">
         <span><i class="dot" style="background:#fff"></i>你</span>
         <span><i class="dot" style="background:#8fe6b0"></i>出口</span>
+        <span><i class="dot" style="background:#ffd97a"></i>门</span>
         <span><i class="dot" style="background:#e8c872"></i>关键物品（靠近时显形）</span>
         <span><i class="dot" style="background:#e5484d"></i>它（追逐时显形）</span>
       </div>
@@ -332,7 +401,16 @@
     </div>
   </section>
 
-  <div id="jumpscare"><div class="face" id="jumpFace"></div><div class="scream-text" id="jumpText">找 到 你 了</div></div>
+  <div id="jumpscare" role="button" aria-label="点按跳过">
+    <div class="face" id="jumpFace"></div>
+    <div class="hands" id="jumpHands" aria-hidden="true">
+      <svg class="hand-l" viewBox="0 0 200 300"><path d="M96 300 L88 176 Q60 150 34 128 Q18 114 28 98 Q38 84 58 96 L84 112 L76 52 Q74 30 90 28 Q104 26 108 48 L114 104 L124 38 Q128 16 142 20 Q156 24 152 50 L144 108 L162 58 Q170 38 183 46 Q194 53 186 76 L164 132 Q186 148 188 186 L192 300 Z" fill="#cfc4b2" stroke="rgba(0,0,0,.55)" stroke-width="4"/></svg>
+      <svg class="hand-r" viewBox="0 0 200 300"><path d="M96 300 L88 176 Q60 150 34 128 Q18 114 28 98 Q38 84 58 96 L84 112 L76 52 Q74 30 90 28 Q104 26 108 48 L114 104 L124 38 Q128 16 142 20 Q156 24 152 50 L144 108 L162 58 Q170 38 183 46 Q194 53 186 76 L164 132 Q186 148 188 186 L192 300 Z" fill="#c4b8a4" stroke="rgba(0,0,0,.55)" stroke-width="4"/></svg>
+    </div>
+    <div class="whisper-text" id="jumpWhisper"></div>
+    <div class="scream-text" id="jumpText">找 到 你 了</div>
+    <div class="skip-hint">点按跳过</div>
+  </div>
 </div>
 
 <script>
@@ -416,6 +494,26 @@ var SFX={
   unlock:function(){tone(520,0.14,'triangle',0.16);tone(780,0.14,'triangle',0.16,null,0.13);tone(1040,0.4,'triangle',0.18,null,0.26)},
   screech:function(){tone(1900,0.7,'sawtooth',0.10,2400);tone(1250,0.7,'sawtooth',0.08,700,0.05);noiseBurst(0.6,0.10,3200,'highpass')},
   scream:function(){tone(1500,0.85,'sawtooth',0.24,300);tone(2100,0.8,'square',0.13,420,0.03);noiseBurst(0.8,0.30,2600,'bandpass')},
+  /* 贴脸音效池：与 9 种贴脸演出一一对应，kind 决定怪物音色点缀 */
+  jump:function(style,kind){
+    var accent=function(delay){
+      if(kind==='nurse'){tone(1500,0.35,'sine',0.07,700,delay);tone(1900,0.3,'sine',0.05,900,delay+0.12)}
+      else if(kind==='teacher'){tone(784,0.9,'sine',0.09,null,delay);tone(587,0.9,'sine',0.07,null,delay+0.02)}
+      else{[1568,2093].forEach(function(f,i){tone(f,0.8,'sine',0.055,null,delay+i*0.1)})}
+    };
+    if(style===0){SFX.scream();tone(62,0.7,'sine',0.4,34)}
+    else if(style===1){noiseBurst(0.28,0.3,900,'lowpass');tone(1100,0.55,'sawtooth',0.16,260,0.06);accent(0.1)}
+    else if(style===2){tone(58,1.1,'sine',0.42,40);SFX.whisper();tone(2400,0.5,'sine',0.06,1800,0.35)}
+    else if(style===3){SFX.whisper();noiseBurst(0.9,0.14,1400,'bandpass',0.15);tone(180,0.8,'triangle',0.16,90,0.3)}
+    else if(style===4){noiseBurst(0.16,0.34,500,'lowpass',0.16);noiseBurst(0.16,0.34,500,'lowpass',0.26);
+      tone(1300,0.7,'sawtooth',0.18,340,0.2);accent(0.3)}
+    else if(style===5){tone(220,0.14,'square',0.12,180);tone(180,0.12,'square',0.11,240,0.22);
+      noiseBurst(0.5,0.2,3200,'highpass',0.3);tone(1600,0.6,'sawtooth',0.15,300,0.42)}
+    else if(style===6){SFX.whisper();setTimeout(function(){SFX.scream();tone(55,0.8,'sine',0.44,32)},620)}
+    else if(style===7){SFX.whisper();accent(0.25);tone(90,1.1,'sine',0.3,52,0.45);
+      setTimeout(function(){tone(1400,0.45,'sawtooth',0.13,380)},780)}
+    else{noiseBurst(0.4,0.18,700,'lowpass');tone(500,0.75,'sawtooth',0.15,1500,0.05);accent(0.35)}
+  },
   heartbeat:function(v){tone(52,0.16,'sine',0.5*v,38);tone(48,0.13,'sine',0.34*v,36,0.17)},
   whisper:function(){noiseBurst(1.1,0.10,1800,'bandpass');noiseBurst(0.8,0.07,2400,'bandpass',0.35)},
   creak:function(){tone(320,0.5,'sawtooth',0.045,180);tone(210,0.4,'sawtooth',0.04,140,0.25)},
@@ -428,7 +526,7 @@ var SFX={
 
 /* ============================== 地图定义 ============================== */
 function builder(w,h){
-  var b={w:w,h:h,walls:[],props:[],items:[],batteries:[],lockers:[],zones:[],signs:[],decors:[],waypoints:[]};
+  var b={w:w,h:h,walls:[],props:[],items:[],batteries:[],lockers:[],zones:[],signs:[],decors:[],waypoints:[],doors:[]};
   b.wall=function(x,y,ww,hh){b.walls.push({x:x*TILE,y:y*TILE,w:ww*TILE,h:hh*TILE})};
   b.prop=function(type,x,y,ww,hh){b.props.push({type:type,x:x*TILE,y:y*TILE,w:ww*TILE,h:hh*TILE})};
   b.item=function(x,y,name,note){b.items.push({x:x*TILE,y:y*TILE,name:name,note:note,got:false})};
@@ -438,6 +536,10 @@ function builder(w,h){
   b.sign=function(x,y,text){b.signs.push({x:x*TILE,y:y*TILE,text:text})};
   b.decor=function(type,x,y){b.decors.push({type:type,x:x*TILE,y:y*TILE})};
   b.wp=function(x,y){b.waypoints.push({x:x*TILE,y:y*TILE})};
+  /* 门洞标记（纯视觉，不挡路）：x,y 为门洞左上格，orient 'h'=横墙上的门（南北通行），'v'=竖墙上的门；w 为门洞宽（格） */
+  b.door=function(x,y,orient,w){b.doors.push({x:x*TILE,y:y*TILE,orient:orient,w:(w||1)*TILE,open:0.35,
+    side:((x*3+y*7)%2===0)?1:-1})};
+  b.doorsAt=function(list){list.forEach(function(d){b.door(d[0],d[1],d[2],d[3])})};
   b.border=function(){
     b.wall(0,0,w,1);b.wall(0,h-1,w,1);b.wall(0,0,1,h);b.wall(w-1,0,1,h);
   };
@@ -489,6 +591,10 @@ var MAPS=[
     b.prop('crate',25.5,14,1.3,1.3);b.prop('barrel',28.9,14,1,1);b.prop('barrel',28.9,15.3,1,1);
     b.prop('table',26.6,18.2,2.8,1.2);b.prop('plant',2,10.25,0.7,0.7);b.prop('plant',29.3,10.25,0.7,0.7);
     b.prop('wheelchair',12.6,10.3,0.9,0.9);
+    /* 病房门（门洞视觉） */
+    b.doorsAt([[4,9,'h'],[20,9,'h'],[25,9,'h',3],[4,12,'h'],[20,12,'h'],[25,12,'h',3],
+      [14,3,'v'],[14,6,'v'],[17,4,'v'],[17,7,'v'],[14,15,'v'],[14,18,'v'],[17,14,'v'],[17,17,'v'],
+      [7,4,'v'],[24,5,'v'],[7,16,'v'],[24,17,'v']]);
     /* 柜子（躲藏） */
     b.locker(6.05,1.15);b.locker(22.15,7.95);b.locker(12.95,19.9);b.locker(25.15,19.9);b.locker(8.6,10.05);b.locker(21.6,11.05);
     /* 装饰 */
@@ -556,6 +662,11 @@ var MAPS=[
     b.prop('crate',9.4,18.4,1.2,1.2);b.prop('crate',10.9,18.4,1.2,1.2);b.prop('crate',12.4,18.4,1.2,1.2);
     b.prop('shelf',9.3,20.6,0.8,1.6);b.prop('desk',20,19.9,2.6,1.1);b.prop('sofa',19.5,21.1,2.6,1);
     b.prop('plant',2,7.3,0.7,0.7);b.prop('plant',31.3,7.3,0.7,0.7);b.prop('plant',2,15.3,0.7,0.7);b.prop('plant',31.3,15.3,0.7,0.7);
+    /* 教室门（门洞视觉） */
+    b.doorsAt([[4,6,'h'],[11,6,'h'],[22,6,'h'],[29,6,'h'],[6,9,'h'],[26,9,'h'],
+      [5,14,'h'],[25,14,'h'],[4,17,'h'],[11,17,'h'],[22,17,'h'],[29,17,'h'],
+      [15,3,'v'],[18,4,'v'],[8,3,'v'],[25,4,'v'],[15,12,'v'],[18,11,'v'],[10,12,'v'],
+      [15,20,'v'],[25,20,'v']]);
     /* 储物柜 */
     b.locker(6.6,7.05);b.locker(27.6,7.05);b.locker(6.6,16.05);b.locker(27.6,16.05);
     b.locker(11.15,10.15);b.locker(23.05,18.15);b.locker(16.08,13.05);
@@ -622,6 +733,10 @@ var MAPS=[
     b.decor('lantern',11.4,7.4);b.decor('lantern',20.6,7.4);b.decor('lantern',11.4,15.6);b.decor('lantern',20.6,15.6);
     b.decor('lantern',12,17.5);b.decor('lantern',20,17.5);b.decor('lantern',15.95,6.5);
     b.decor('poster',15.95,17.45);b.decor('web',1.4,1.4);b.decor('web',30.5,21.5);b.decor('stain',16,13.8);
+    /* 木格门（门洞视觉） */
+    b.doorsAt([[15,6,'h',2],[15,16,'h',2],[10,11,'v'],[21,11,'v'],
+      [10,3,'v'],[21,4,'v'],[10,19,'v'],[21,20,'v'],
+      [4,6,'h'],[26,6,'h'],[5,16,'h'],[25,16,'h']]);
     /* 衣柜 */
     b.locker(8.95,3.4);b.locker(22.15,1.15);b.locker(8.9,14.85);b.locker(22.15,14.85);
     b.locker(8.9,20.9);b.locker(11.15,9.2);b.locker(20.0,9.2);
@@ -640,10 +755,17 @@ var MAPS=[
 ];
 
 /* ============================== 游戏状态 ============================== */
+/* wander：巡逻随机性（换点频率 / 停顿 / 进房间查看概率），只提高不可预测性，不大幅提速 */
 var DIFFS={
-  easy:{label:'简单',monsterSpeed:0.86,sight:0.85,battery:0.7,note:'简单：它走得慢、看得近，电池也耐用。适合先摸清地图。'},
-  normal:{label:'普通',monsterSpeed:1,sight:1,battery:1,note:'普通：它听得见疾跑的脚步，手电电量要省着用。'},
-  hard:{label:'噩梦',monsterSpeed:1.14,sight:1.18,battery:1.35,note:'噩梦：它更快、更敏锐，电量掉得飞快。祝你好运。'}
+  easy:{label:'简单',monsterSpeed:0.86,sight:0.85,battery:0.7,
+    wander:{checkEvery:[3.6,5.2],reroute:0.22,roomCheck:0.14,pause:[0.7,1.6],searchRepath:2.0},
+    note:'简单：它走得慢、看得近，巡逻也比较规律，电池耐用。适合先摸清地图。'},
+  normal:{label:'普通',monsterSpeed:1,sight:1,battery:1,
+    wander:{checkEvery:[2.6,4.0],reroute:0.38,roomCheck:0.24,pause:[0.3,1.0],searchRepath:1.6},
+    note:'普通：它会随机改道、进房间查看，听得见疾跑的脚步。手电电量要省着用。'},
+  hard:{label:'噩梦',monsterSpeed:1.14,sight:1.18,battery:1.35,
+    wander:{checkEvery:[2.0,3.2],reroute:0.52,roomCheck:0.34,pause:[0.05,0.55],searchRepath:1.25},
+    note:'噩梦：它更快、更敏锐，巡逻几乎没规律，还常进房间查看。祝你好运。'}
 };
 /* ============================== 本地存档 ==============================
    像《鸡蛋大亨》一样用浏览器 localStorage 持久保存（按域名隔离）：
@@ -669,7 +791,7 @@ function defaultSave(){
   });
   return{version:SAVE_VERSION,
     settings:{difficulty:'normal',muted:false},
-    records:rec,progress:null};
+    records:rec,progress:null,lastJump:null};
 }
 function sanitizeBest(v){
   if(!isObj(v))return null;
@@ -744,6 +866,11 @@ function sanitizeSave(raw){
     });
   }
   save.progress=sanitizeProgress(raw.progress);
+  /* 上次贴脸编号（避免连续重复）；旧存档没有此字段时为 null，不影响其它数据 */
+  if(isObj(raw.lastJump)&&typeof raw.lastJump.mapId==='string'){
+    var ljIdx=Math.floor(Number(raw.lastJump.idx));
+    if(isFinite(ljIdx)&&ljIdx>=0&&ljIdx<9)save.lastJump={mapId:raw.lastJump.mapId,idx:ljIdx};
+  }
   return save;
 }
 function loadSave(){
@@ -864,12 +991,13 @@ function newGame(mapIdx,restore){
   var def=MAPS[mapIdx],built=def.build(),b=built.b;
   if(restore&&DIFFS[restore.difficulty]){difficulty=restore.difficulty;applySettingsUI()}
   G={
-    mapIdx:mapIdx,def:def,b:b,exit:built.exit,
+    mapIdx:mapIdx,def:def,b:b,exit:built.exit,spawn:built.spawn,
     time:0,over:false,paused:false,mapOpen:false,
     player:{x:built.spawn.x,y:built.spawn.y,r:17,dir:-Math.PI/2,moving:false,speedNow:0,
       crouch:false,hidden:false,hiddenLocker:null,battery:100,stamina:100,exhausted:false,light:true,stepAcc:0,walkPhase:0},
     monster:{x:built.monster.x,y:built.monster.y,r:19,dir:Math.PI/2,state:'patrol',wpIdx:0,
-      path:[],pathI:0,repath:0,loseTimer:0,lastKnown:null,searchTimer:0,stepAcc:0,walkPhase:0,speedNow:0,hearCooldown:0},
+      path:[],pathI:0,repath:0,loseTimer:0,lastKnown:null,searchTimer:0,stepAcc:0,walkPhase:0,speedNow:0,hearCooldown:0,
+      patrolTimer:2+Math.random()*2,pauseTimer:0,pauseDir:Math.PI/2,lastTarget:null,roomCd:0},
     itemsGot:0,itemsTotal:b.items.length,
     cam:{x:built.spawn.x,y:built.spawn.y,shake:0},
     scareTimer:26+Math.random()*18,blackout:0,flicker:0,shadow:null,whisperCd:0,
@@ -1038,11 +1166,70 @@ function moveEntity(e,dx,dy){
   e.x=clamp(e.x,TILE+e.r,G.b.w*TILE-TILE-e.r);
   e.y=clamp(e.y,TILE+e.r,G.b.h*TILE-TILE-e.r);
 }
+/* 某点放半径 r 的圆是否空着（不碰墙/家具/柜子，且在地图内）；margin 为额外余量 */
+function isFreeSpot(x,y,r,margin){
+  var m=margin||0;
+  if(x<TILE+r+m||y<TILE+r+m||x>G.b.w*TILE-TILE-r-m||y>G.b.h*TILE-TILE-r-m)return false;
+  var rects=solidRects();
+  for(var i=0;i<rects.length;i++){var rc=rects[i];
+    var nx=clamp(x,rc.x,rc.x+rc.w),ny=clamp(y,rc.y,rc.y+rc.h);
+    if(dist(x,y,nx,ny)<r+m)return false;
+  }
+  return true;
+}
+function spotClearance(x,y,r){
+  var best=Math.min(x-TILE-r,y-TILE-r,G.b.w*TILE-TILE-r-x,G.b.h*TILE-TILE-r-y);
+  var rects=solidRects();
+  for(var i=0;i<rects.length;i++){var rc=rects[i];
+    var nx=clamp(x,rc.x,rc.x+rc.w),ny=clamp(y,rc.y,rc.y+rc.h);
+    var d=dist(x,y,nx,ny)-r;
+    if(d<best)best=d;
+  }
+  return best;
+}
+/* 出柜落点：优先回进柜前站的位置；否则在柜子周围逐个试候选点，
+   只选确认空着、离柜子近、尽量远离怪物的点。绝不把人放进墙里。 */
+function findLockerExit(l,p){
+  var cx=l.x+l.w/2,cy=l.y+l.h/2;
+  if(p.preLocker&&dist(p.preLocker.x,p.preLocker.y,cx,cy)<170&&
+     isFreeSpot(p.preLocker.x,p.preLocker.y,p.r,2)){
+    return{x:p.preLocker.x,y:p.preLocker.y};
+  }
+  var best=null,bestScore=1e9;
+  for(var dy=-156;dy<=156;dy+=12)for(var dx=-156;dx<=156;dx+=12){
+    var x=cx+dx,y=cy+dy,dL=Math.sqrt(dx*dx+dy*dy);
+    if(dL<34||dL>168)continue;
+    if(!isFreeSpot(x,y,p.r,3))continue;
+    var score=dL-Math.min(spotClearance(x,y,p.r),44)*0.55;
+    var md=dist(x,y,G.monster.x,G.monster.y);
+    if(md<110)score+=(110-md)*1.6;
+    if(score<bestScore){bestScore=score;best={x:x,y:y}}
+  }
+  if(best)return best;
+  /* 兜底：沿寻路网格找最近的空地格 */
+  var cell=nearestFree(Math.floor(cx/CELL),Math.floor(cy/CELL));
+  return{x:cell[0]*CELL+CELL/2,y:cell[1]*CELL+CELL/2};
+}
+/* 万一玩家中心陷进固体（旧存档/异常位置），挪到最近空地，杜绝卡死 */
+function resolvePlayerStuck(){
+  var p=G.player;
+  if(p.hidden)return;
+  if(spotClearance(p.x,p.y,p.r)>-2)return;
+  var best=null,bd=1e9;
+  for(var dy=-192;dy<=192;dy+=16)for(var dx=-192;dx<=192;dx+=16){
+    var x=p.x+dx,y=p.y+dy;
+    if(!isFreeSpot(x,y,p.r,2))continue;
+    var d=dx*dx+dy*dy;
+    if(d<bd){bd=d;best={x:x,y:y}}
+  }
+  if(best){p.x=best.x;p.y=best.y}
+}
 
 /* ============================== 输入 ============================== */
 var keys={};
 window.addEventListener('keydown',function(e){
   if(confirmOpen&&e.key==='Escape'){closeConfirm();return}
+  if(!jumpDone&&(e.key===' '||e.key==='Enter'||e.key==='Escape')){finishJump();return}
   keys[e.key.toLowerCase()]=true;
   if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(e.key.toLowerCase())>=0)e.preventDefault();
   if(screen==='game'&&G&&!G.over){
@@ -1201,6 +1388,7 @@ function doInteract(){
   }else if(it.type==='locker'){
     var m=G.monster;
     var seenEnter=(m.state==='chase'&&dist(m.x,m.y,p.x,p.y)<210&&lineClear(m.x,m.y,p.x,p.y,0));
+    p.preLocker={x:p.x,y:p.y}; /* 记下进柜前的位置，出柜优先回这里 */
     p.hidden=true;p.hiddenLocker=it.obj;
     p.x=it.obj.x+it.obj.w/2;p.y=it.obj.y+it.obj.h/2;
     $('hiddenVeil').classList.add('on');SFX.locker();hideJoystick();
@@ -1212,9 +1400,16 @@ function doInteract(){
       if(m.state==='chase'){m.state='search';m.searchTimer=3.5;m.lastKnown={x:p.x,y:p.y};m.repath=0}
     }
   }else if(it.type==='unhide'){
-    p.hidden=false;
-    var l=p.hiddenLocker;p.hiddenLocker=null;
-    if(l){p.x=l.x+l.w/2;p.y=l.y+l.h+22;moveEntity(p,0,0)}
+    var l=p.hiddenLocker;
+    p.hidden=false;p.hiddenLocker=null;
+    if(l){
+      var spot=findLockerExit(l,p); /* 确认空着的落点，不再固定往南塞进墙 */
+      p.x=spot.x;p.y=spot.y;
+      p.dir=Math.atan2(spot.y-(l.y+l.h/2),spot.x-(l.x+l.w/2));
+      resolvePlayerStuck();
+    }
+    p.preLocker=null;
+    p.graceTimer=0.55; /* 出柜瞬间不被贴脸秒抓，能立刻移动 */
     $('hiddenVeil').classList.remove('on');SFX.locker();makeNoise(120);
   }else if(it.type==='exit'){
     if(G.itemsGot>=G.itemsTotal){winGame()}
@@ -1255,7 +1450,7 @@ function refreshInteractBtn(){
 function startChase(){
   var m=G.monster;
   if(m.state!=='chase'){SFX.screech();G.cam.shake=Math.max(G.cam.shake,4)}
-  m.state='chase';m.loseTimer=0;m.repath=0;
+  m.state='chase';m.loseTimer=0;m.repath=0;m.pauseTimer=0;
 }
 function monsterCanSee(){
   var m=G.monster,p=G.player;
@@ -1273,6 +1468,48 @@ function monsterCanSee(){
 function setMonsterPath(tx,ty){
   var m=G.monster;
   m.path=findPath(m.x,m.y,tx,ty);m.pathI=0;
+}
+function randRange(a,b){return a+Math.random()*(b-a)}
+/* 随机挑下一个巡逻目标：附近巡逻点 / 任意巡逻点 / 进某个房间查看。
+   不去出生点附近堵人，不站在关键物品上（查看点在物品旁偏移），不连着去同一个点。 */
+function pickPatrolTarget(){
+  var m=G.monster,wander=DIFFS[difficulty].wander;
+  var spawn=G.spawn||G.player;
+  function farFromSpawn(x,y){return dist(x,y,spawn.x,spawn.y)>3.1*TILE}
+  function notRepeat(x,y){return !m.lastTarget||dist(x,y,m.lastTarget.x,m.lastTarget.y)>70}
+  /* 进房间查看：去关键物品/电池所在的房间转一圈，落点偏移开，不堵物品 */
+  if(m.roomCd<=0&&Math.random()<wander.roomCheck){
+    var spots=[];
+    G.b.items.forEach(function(it){spots.push(it)});
+    G.b.batteries.forEach(function(bt){spots.push(bt)});
+    for(var tries=0;tries<8&&spots.length;tries++){
+      var s=spots[Math.floor(Math.random()*spots.length)];
+      var a=Math.random()*Math.PI*2,off=randRange(78,118);
+      var tx=s.x+Math.cos(a)*off,ty=s.y+Math.sin(a)*off;
+      if(!farFromSpawn(tx,ty)||!notRepeat(tx,ty))continue;
+      if(!isFreeSpot(tx,ty,m.r,0))continue;
+      setMonsterPath(tx,ty);
+      if(m.path.length){
+        m.lastTarget={x:tx,y:ty};m.roomCd=randRange(12,20);
+        m.patrolTimer=randRange(wander.checkEvery[0],wander.checkEvery[1]);
+        return;
+      }
+    }
+  }
+  var wps=[];
+  G.b.waypoints.forEach(function(wp,i){
+    if(farFromSpawn(wp.x,wp.y))wps.push({x:wp.x,y:wp.y,i:i});
+  });
+  if(!wps.length)wps=G.b.waypoints.map(function(wp,i){return{x:wp.x,y:wp.y,i:i}});
+  var fresh=wps.filter(function(wp){return notRepeat(wp.x,wp.y)});
+  if(fresh.length)wps=fresh;
+  var near=wps.filter(function(wp){return dist(m.x,m.y,wp.x,wp.y)<7.5*TILE});
+  var pool=(near.length&&Math.random()<0.62)?near:wps;
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  m.wpIdx=pick.i+1; /* 保持旧存档 wpIdx 字段有意义 */
+  m.lastTarget={x:pick.x,y:pick.y};
+  setMonsterPath(pick.x,pick.y);
+  m.patrolTimer=randRange(wander.checkEvery[0],wander.checkEvery[1]);
 }
 function updateMonster(dt){
   var m=G.monster,p=G.player,diff=DIFFS[difficulty];
@@ -1303,18 +1540,35 @@ function updateMonster(dt){
     if(m.repath<=0){
       var cx=m.lastKnown?m.lastKnown.x:m.x,cy=m.lastKnown?m.lastKnown.y:m.y;
       setMonsterPath(cx+(Math.random()-0.5)*340,cy+(Math.random()-0.5)*340);
-      m.repath=2.2;
+      m.repath=diff.wander.searchRepath;
     }
-    if(m.searchTimer<=0){m.state='patrol';m.repath=0}
-  }else{ /* patrol */
-    if((m.path.length&&m.pathI>=m.path.length)||(!m.path.length&&m.repath<=0)){
-      var wp=G.b.waypoints[m.wpIdx%G.b.waypoints.length];m.wpIdx++;
-      setMonsterPath(wp.x,wp.y);m.repath=m.path.length?14:1.5;
+    if(m.searchTimer<=0){m.state='patrol';m.repath=0;m.patrolTimer=0.4;m.justArrived=true}
+  }else{ /* patrol：随机换点、随机改道、短暂停顿张望，频率随难度递增 */
+    m.patrolTimer-=dt;
+    if(m.roomCd>0)m.roomCd-=dt;
+    var arrived=!m.path.length||m.pathI>=m.path.length;
+    if(m.pauseTimer>0){
+      /* 张望中，等停顿结束再挑下一个目标 */
+    }else if(arrived){
+      if(m.lastTarget&&!m.justArrived){
+        m.justArrived=true;
+        m.pauseTimer=randRange(diff.wander.pause[0],diff.wander.pause[1]);
+        m.pauseDir=m.dir+(Math.random()-0.5)*2.6;
+      }else{
+        m.justArrived=false;
+        pickPatrolTarget();
+      }
+    }else if(m.patrolTimer<=0){
+      m.patrolTimer=randRange(diff.wander.checkEvery[0],diff.wander.checkEvery[1]);
+      if(Math.random()<diff.wander.reroute){m.justArrived=false;pickPatrolTarget()}
     }
   }
-  /* 沿路径移动 */
+  /* 沿路径移动（巡逻停顿张望时原地转头） */
   m.speedNow=0;
-  if(m.path.length&&m.pathI<m.path.length){
+  if(m.state==='patrol'&&m.pauseTimer>0){
+    m.pauseTimer-=dt;
+    m.dir=m.pauseDir+Math.sin(G.time*1.6)*0.65;
+  }else if(m.path.length&&m.pathI<m.path.length){
     var target=m.path[m.pathI];
     var d=dist(m.x,m.y,target.x,target.y);
     if(d<16){m.pathI++}
@@ -1340,14 +1594,16 @@ function updateMonster(dt){
       }
     }
   }
-  /* 抓人 */
-  if(!p.hidden&&dToP<36&&!G.over)caught();
+  /* 抓人（出柜后短暂宽限，避免落点贴着怪物被秒抓） */
+  if(!p.hidden&&!(p.graceTimer>0)&&dToP<36&&!G.over)caught();
 }
 
 /* ============================== 玩家更新 ============================== */
 function updatePlayer(dt){
   var p=G.player;
+  if(p.graceTimer>0)p.graceTimer-=dt;
   if(p.hidden){p.moving=false;p.speedNow=0;return}
+  resolvePlayerStuck();
   var v=inputVector();
   var mag=Math.sqrt(v.x*v.x+v.y*v.y);
   p.moving=mag>0.05;
@@ -1419,28 +1675,72 @@ var JUMP_FACES={
   teacher:'<svg viewBox="0 0 300 380"><ellipse cx="150" cy="185" rx="92" ry="158" fill="#cfc8b8"/><path d="M58 150 Q60 26 150 22 Q240 26 242 150 L226 104 Q150 58 74 104 Z" fill="#24211c"/><ellipse cx="108" cy="170" rx="15" ry="30" fill="#0a0a0a"/><ellipse cx="192" cy="170" rx="15" ry="30" fill="#0a0a0a"/><circle cx="108" cy="180" r="4" fill="#e8c872"/><circle cx="192" cy="180" r="4" fill="#e8c872"/><path d="M104 282 Q150 262 196 282" stroke="#3a352c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M118 300 L182 300" stroke="#3a352c" stroke-width="4" stroke-linecap="round"/></svg>',
   bride:'<svg viewBox="0 0 300 380"><ellipse cx="150" cy="190" rx="98" ry="148" fill="#e3d9d2"/><path d="M48 330 Q34 60 150 30 Q266 60 252 330 L224 150 Q150 84 76 150 Z" fill="#14100f"/><circle cx="150" cy="58" r="17" fill="#c22e35"/><ellipse cx="107" cy="176" rx="16" ry="25" fill="#0a0a0a"/><ellipse cx="193" cy="176" rx="16" ry="25" fill="#0a0a0a"/><circle cx="107" cy="184" r="4" fill="#e5484d"/><circle cx="193" cy="184" r="4" fill="#e5484d"/><ellipse cx="150" cy="272" rx="17" ry="24" fill="#7d1420"/><circle cx="92" cy="238" r="15" fill="rgba(220,90,90,.5)"/><circle cx="208" cy="238" r="15" fill="rgba(220,90,90,.5)"/></svg>'
 };
+/* 贴脸随机池：9 种演出 × 本图怪物脸/台词/音色，每次随机抽且不与上次重复 */
+var JUMP_DURATIONS=[1250,1150,1300,1300,1300,1250,1500,1400,1250];
+var JUMP_TEXTS={
+  nurse:['该 打 针 了','别 躲 了','夜 班 到 了','轮 椅 在 等 你'],
+  teacher:['点 到 你 了','站 住','作 业 呢','放 学 别 走'],
+  bride:['跟 我 走 吧','拜 堂 了','盖 头 呢','别 回 头']
+};
+var JUMP_WHISPERS={
+  nurse:'……推轮椅的声音，停在你身后……',
+  teacher:'……点名册上，只剩你的名字……',
+  bride:'……红盖头下，有人在笑……'
+};
+var jumpTimer=null,jumpDone=true;
+function pickJumpStyle(mapId){
+  var last=(SAVE.lastJump&&SAVE.lastJump.mapId===mapId)?SAVE.lastJump.idx:-1;
+  var pool=[];
+  for(var i=0;i<9;i++)if(i!==last)pool.push(i);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function jumpFaceSvg(kind,style){
+  var svg=JUMP_FACES[kind];
+  if(style===2)svg=svg.replace('viewBox="0 0 300 380"','viewBox="30 100 240 140"'); /* 眼睛特写 */
+  if(style===3)svg=svg.replace('viewBox="0 0 300 380"','viewBox="65 205 170 140"'); /* 嘴部特写 */
+  return svg;
+}
+function finishJump(){
+  if(jumpDone)return;
+  jumpDone=true;
+  if(jumpTimer){clearTimeout(jumpTimer);jumpTimer=null}
+  var js=$('jumpscare');
+  js.classList.remove('on');
+  js.className='';
+  $('endTitle').textContent='被抓住了';
+  $('endRank').textContent='✕';$('endRank').style.color='#e5484d';
+  $('endText').textContent=G.def.monsterName+'抓住了你。'+
+    (G.itemsGot>=G.itemsTotal?'只差最后一步了……':'你找到了 '+G.itemsGot+'/'+G.itemsTotal+' 件'+G.def.itemName+'。');
+  $('endStats').innerHTML='存活 <b>'+fmtTime(G.time)+'</b> · '+G.def.name+' · '+DIFFS[difficulty].label;
+  $('btnNext').style.display='none';
+  $('btnRetry').textContent='重新挑战';
+  showScreen('end');
+}
+$('jumpscare').addEventListener('pointerdown',function(e){e.stopPropagation();finishJump()});
 function caught(){
   if(G.over)return;
   G.over=true;G.caught=true;hideJoystick();stopDrone();
   SAVE.records[G.def.id].deaths++;
+  var kind=G.def.monsterKind;
+  var style=pickJumpStyle(G.def.id);
+  SAVE.lastJump={mapId:G.def.id,idx:style}; /* 记住本次，下次不重复（随存档持久化） */
   clearProgress(); /* 被抓清除进行中存档，通关记录保留 */
   renderCards();
   $('hiddenVeil').classList.remove('on');
-  $('jumpFace').innerHTML=JUMP_FACES[G.def.monsterKind];
-  $('jumpText').textContent=G.def.monsterKind==='nurse'?'该 打 针 了':(G.def.monsterKind==='teacher'?'点 到 你 了':'跟 我 走 吧');
-  $('jumpscare').classList.add('on');
-  SFX.scream();if(navigator.vibrate)navigator.vibrate([120,60,200]);
-  setTimeout(function(){
-    $('jumpscare').classList.remove('on');
-    $('endTitle').textContent='被抓住了';
-    $('endRank').textContent='✕';$('endRank').style.color='#e5484d';
-    $('endText').textContent=G.def.monsterName+'抓住了你。'+
-      (G.itemsGot>=G.itemsTotal?'只差最后一步了……':'你找到了 '+G.itemsGot+'/'+G.itemsTotal+' 件'+G.def.itemName+'。');
-    $('endStats').innerHTML='存活 <b>'+fmtTime(G.time)+'</b> · '+G.def.name+' · '+DIFFS[difficulty].label;
-    $('btnNext').style.display='none';
-    $('btnRetry').textContent='重新挑战';
-    showScreen('end');
-  },1500);
+  var svg=jumpFaceSvg(kind,style);
+  $('jumpFace').innerHTML=
+    '<div class="face-layer layer-a">'+svg+'</div>'+
+    '<div class="face-layer layer-b">'+svg+'</div>'+
+    '<div class="face-layer layer-c">'+svg+'</div>';
+  var texts=JUMP_TEXTS[kind];
+  $('jumpText').textContent=texts[Math.floor(Math.random()*texts.length)];
+  $('jumpWhisper').textContent=JUMP_WHISPERS[kind];
+  var js=$('jumpscare');
+  js.className='on js-'+style+(style===1&&Math.random()<0.5?' flip':'');
+  SFX.jump(style,kind);
+  if(navigator.vibrate)navigator.vibrate(style===6?[60,480,160]:[110,50,180]);
+  jumpDone=false;
+  jumpTimer=setTimeout(finishJump,JUMP_DURATIONS[style]);
 }
 function winGame(){
   if(G.over)return;
@@ -1780,6 +2080,93 @@ function drawMonster(t){
   }
   ctx.restore();
 }
+/* 门洞：亮门框 + 对比色门板（靠近自动推开）+ 把手 + 门缝透光/地面光带，纯视觉不挡路 */
+var DOOR_STYLE={
+  hospital:{panel:'#8fb8ad',panelEdge:'#4d6f66',frame:'#dcebe4',glass:'#dff3ec',accent:'#c22e35',handle:'#e8ecea'},
+  school:{panel:'#a97c46',panelEdge:'#6d4e28',frame:'#e0c188',glass:'#cfe0d2',accent:'#3f5a4a',handle:'#f0d9a0'},
+  house:{panel:'#8c2833',panelEdge:'#57161f',frame:'#5a3a28',glass:'#e8c872',accent:'#e8c872',handle:'#e8c872'}
+};
+function drawDoor(d,t){
+  var st=DOOR_STYLE[G.def.id]||DOOR_STYLE.hospital;
+  var horiz=d.orient==='h';
+  var cx=d.x+(horiz?d.w/2:TILE/2),cy=d.y+(horiz?TILE/2:d.w/2);
+  var pd=dist(G.player.x,G.player.y,cx,cy);
+  if(pd>760)return;
+  var target=pd<160?1:(pd>360?0.36:0.36+(360-pd)/200*0.64);
+  d.open+=(target-d.open)*0.09;
+  var sway=Math.sin(t*1.25+d.x*0.013+d.y*0.017)*0.035*(1-d.open);
+  ctx.save();
+  /* 地面光带 + 门缝亮线 */
+  var band=ctx.createLinearGradient(horiz?cx:cx-30,horiz?cy-30:cy,horiz?cx:cx+30,horiz?cy+30:cy);
+  band.addColorStop(0,'rgba(255,214,140,0)');
+  band.addColorStop(0.5,'rgba(255,214,140,0.20)');
+  band.addColorStop(1,'rgba(255,214,140,0)');
+  ctx.fillStyle=band;
+  if(horiz)ctx.fillRect(d.x+3,cy-30,d.w-6,60);else ctx.fillRect(cx-30,d.y+3,60,d.w-6);
+  ctx.strokeStyle='rgba(255,224,160,.9)';ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.beginPath();
+  if(horiz){ctx.moveTo(d.x+5,cy);ctx.lineTo(d.x+d.w-5,cy)}
+  else{ctx.moveTo(cx,d.y+5);ctx.lineTo(cx,d.y+d.w-5)}
+  ctx.stroke();
+  /* 门板（单扇或双扇），铰链在门框边，推开后贴墙不挡通道 */
+  var leaves=d.w>TILE*1.2?2:1,leafLen=d.w/leaves-7;
+  for(var li=0;li<leaves;li++){
+    var hinge,closedAng,dirSign;
+    if(horiz){
+      hinge={x:li===0?d.x+4:d.x+d.w-4,y:cy};
+      closedAng=li===0?0:Math.PI;
+      dirSign=(li===0?1:-1)*d.side;
+    }else{
+      hinge={x:cx,y:li===0?d.y+4:d.y+d.w-4};
+      closedAng=li===0?Math.PI/2:-Math.PI/2;
+      dirSign=(li===0?1:-1)*d.side;
+    }
+    var ang=closedAng+dirSign*(0.42+d.open*1.12+sway);
+    ctx.save();ctx.translate(hinge.x,hinge.y);ctx.rotate(ang);
+    ctx.fillStyle='rgba(0,0,0,.4)';
+    ctx.beginPath();ctx.roundRect(1,-4,leafLen,13,3);ctx.fill();
+    ctx.fillStyle=st.panel;
+    ctx.beginPath();ctx.roundRect(0,-6,leafLen,12,3);ctx.fill();
+    ctx.strokeStyle=st.panelEdge;ctx.lineWidth=2;ctx.stroke();
+    if(G.def.id==='house'){
+      /* 木格栅 */
+      ctx.strokeStyle='rgba(40,16,12,.65)';ctx.lineWidth=1.8;
+      for(var gx=9;gx<leafLen-6;gx+=11){
+        ctx.beginPath();ctx.moveTo(gx,-5);ctx.lineTo(gx,5);ctx.stroke();
+      }
+      ctx.fillStyle=st.accent;
+      ctx.beginPath();ctx.arc(leafLen*0.5,0,3,0,Math.PI*2);ctx.fill();
+    }else{
+      /* 小窗（医院磨砂窗带红十字 / 学校教室门窗） */
+      ctx.fillStyle=st.glass;
+      ctx.beginPath();ctx.roundRect(leafLen*0.16,-3.6,leafLen*0.36,7.2,2);ctx.fill();
+      ctx.strokeStyle=st.panelEdge;ctx.lineWidth=1.4;ctx.stroke();
+      if(G.def.id==='hospital'){
+        ctx.fillStyle=st.accent;
+        var wx=leafLen*0.34;
+        ctx.fillRect(wx-1.1,-2.8,2.2,5.6);ctx.fillRect(wx-2.8,-1.1,5.6,2.2);
+      }else{
+        ctx.fillStyle=st.accent;ctx.fillRect(leafLen*0.62,-3.4,leafLen*0.2,6.8);
+      }
+    }
+    /* 门把手 */
+    ctx.fillStyle=st.handle;
+    ctx.beginPath();ctx.arc(leafLen-8,0,3.6,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.restore();
+  }
+  /* 门框立柱（压在墙端上，一眼认出门洞两边） */
+  ctx.fillStyle=st.frame;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1.8;
+  var posts=horiz?[[d.x-7,d.y-5],[d.x+d.w-7,d.y-5]]:[[d.x-5,d.y-7],[d.x-5,d.y+d.w-7]];
+  posts.forEach(function(pp){
+    var pw=horiz?14:TILE+10,ph=horiz?TILE+10:14;
+    ctx.beginPath();ctx.roundRect(pp[0],pp[1],pw,ph,4);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.35)';
+    if(horiz)ctx.fillRect(pp[0]+2,pp[1]+3,3,ph-6);else ctx.fillRect(pp[0]+3,pp[1]+2,pw-6,3);
+    ctx.fillStyle=st.frame;
+  });
+  ctx.restore();
+}
 function drawShadowFigure(t){
   var s=G.shadow;if(!s)return;
   var a=clamp(s.t/2.6,0,1)*0.85;
@@ -1884,16 +2271,41 @@ function render(t){
       }
     }
   });
-  /* 出口 */
+  /* 所有门洞（门框/门板/门缝光） */
+  G.b.doors.forEach(function(d){drawDoor(d,t)});
+  /* 出口：锁定门带大锁头+琥珀警示边，集齐后变绿透光 */
   var ex=G.exit,ready=G.itemsGot>=G.itemsTotal;
-  ctx.fillStyle=ready?'#1d4a30':'#23282b';
+  ctx.fillStyle=ready?'#1d4a30':'#2b2622';
   ctx.fillRect(ex.x,ex.y,ex.w,ex.h);
-  ctx.strokeStyle=ready?'#8fe6b0':'#5a6468';ctx.lineWidth=3;
+  if(ready){
+    var spill=ctx.createLinearGradient(ex.x,ex.y,ex.x,ex.y+ex.h);
+    spill.addColorStop(0,'rgba(160,255,195,.5)');spill.addColorStop(1,'rgba(160,255,195,0)');
+    ctx.fillStyle=spill;ctx.fillRect(ex.x+6,ex.y+4,ex.w-12,ex.h-8);
+  }
+  ctx.strokeStyle=ready?'#8fe6b0':'#e0a23c';ctx.lineWidth=4;
   ctx.strokeRect(ex.x+3,ex.y+3,ex.w-6,ex.h-6);
+  ctx.strokeStyle=ready?'rgba(185,244,205,.8)':'rgba(224,162,60,.75)';ctx.lineWidth=2.4;
   ctx.beginPath();ctx.moveTo(ex.x+ex.w/2,ex.y+3);ctx.lineTo(ex.x+ex.w/2,ex.y+ex.h-3);ctx.stroke();
-  ctx.font='900 17px "Noto Sans SC",sans-serif';
-  ctx.fillStyle=ready?'#b9f4cd':'#98a2a6';
-  ctx.fillText(def.exitName+(ready?' · 开':' · 锁'),ex.x+ex.w/2,ex.y+ex.h/2+6);
+  /* 双开门把手 */
+  ctx.fillStyle=ready?'#d9ffe6':'#f0d9a0';
+  [-11,11].forEach(function(off){
+    ctx.beginPath();ctx.arc(ex.x+ex.w/2+off,ex.y+ex.h/2+13,4,0,Math.PI*2);ctx.fill();
+  });
+  ctx.font='900 16px "Noto Sans SC",sans-serif';
+  ctx.fillStyle=ready?'#b9f4cd':'#f2c979';
+  ctx.fillText(def.exitName+(ready?' · 开':' · 锁'),ex.x+ex.w/2,ex.y+19);
+  if(!ready){
+    /* 大锁头：锁梁 + 锁体 + 锁孔 */
+    var lx=ex.x+ex.w/2,ly=ex.y+ex.h/2+12;
+    ctx.strokeStyle='#f2c979';ctx.lineWidth=4.4;
+    ctx.beginPath();ctx.arc(lx,ly-6,8,Math.PI,0);ctx.stroke();
+    ctx.fillStyle='#e0a23c';
+    ctx.beginPath();ctx.roundRect(lx-12,ly-7,24,19,4);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1.8;ctx.stroke();
+    ctx.fillStyle='#241a0c';
+    ctx.beginPath();ctx.arc(lx,ly+1,3.4,0,Math.PI*2);ctx.fill();
+    ctx.fillRect(lx-1.6,ly+1,3.2,6);
+  }
   ctx.restore();
 
   /* ---------- 黑暗与手电 ---------- */
@@ -1989,6 +2401,29 @@ function render(t){
       ctx.beginPath();
       ctx.arc(exx+Math.cos(perp)*off,eyy+Math.sin(perp)*off,2.6,0,Math.PI*2);ctx.fill();
     });
+  }
+  /* 门缝微光：偏暗处也能认出门洞位置（只在附近显形，不透视全图） */
+  G.b.doors.forEach(function(d){
+    var horiz=d.orient==='h';
+    var dcx=d.x+(horiz?d.w/2:TILE/2),dcy=d.y+(horiz?TILE/2:d.w/2);
+    var dd=dist(dcx,dcy,p.x,p.y);
+    if(dd>470)return;
+    var sx=dcx+ox,sy=dcy+oy;
+    if(sx<-70||sx>VW+70||sy<-70||sy>VH+70)return;
+    var a=clamp(1-dd/470,0,1)*0.75;
+    ctx.strokeStyle='rgba(255,217,140,'+a+')';ctx.lineWidth=3.4;ctx.lineCap='round';
+    ctx.beginPath();
+    if(horiz){ctx.moveTo(sx-d.w/2+7,sy);ctx.lineTo(sx+d.w/2-7,sy)}
+    else{ctx.moveTo(sx,sy-d.w/2+7);ctx.lineTo(sx,sy+d.w/2-7)}
+    ctx.stroke();
+  });
+  if(!ready&&esx>-80&&esx<VW+80&&esy>-80&&esy<VH+80){
+    var ea=clamp(1-dist(p.x,p.y,ex.ix,ex.iy)/520,0,1);
+    if(ea>0.05){
+      ctx.fillStyle='rgba(242,201,121,'+(0.9*ea)+')';
+      ctx.font='900 14px "Noto Sans SC",sans-serif';ctx.textAlign='center';
+      ctx.fillText('🔒 '+def.exitName,esx,esy-4);
+    }
   }
   if(ready&&esx>-80&&esx<VW+80&&esy>-80&&esy<VH+80){
     ctx.fillStyle='rgba(143,230,176,'+(0.65+Math.sin(t*4)*0.35)+')';
@@ -2227,6 +2662,12 @@ function drawMinimap(){
   G.b.walls.forEach(function(w){g.fillRect(ox+w.x*sc,oy+w.y*sc,Math.max(2,w.w*sc),Math.max(2,w.h*sc))});
   g.fillStyle='rgba(160,170,175,.4)';
   G.b.props.forEach(function(pr){g.fillRect(ox+pr.x*sc,oy+pr.y*sc,pr.w*sc,pr.h*sc)});
+  /* 门的位置：亮色短线标在墙缺口处 */
+  g.fillStyle='#ffd97a';
+  G.b.doors.forEach(function(d){
+    if(d.orient==='h')g.fillRect(ox+d.x*sc,oy+(d.y+TILE/2)*sc-2,Math.max(5,d.w*sc),4);
+    else g.fillRect(ox+(d.x+TILE/2)*sc-2,oy+d.y*sc,4,Math.max(5,d.w*sc));
+  });
   g.font='700 13px "Noto Serif SC",serif';g.textAlign='center';
   G.b.signs.forEach(function(s){g.fillStyle='rgba(232,228,218,.55)';g.fillText(s.text,ox+s.x*sc,oy+s.y*sc)});
   var ex=G.exit;
