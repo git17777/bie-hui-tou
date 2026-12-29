@@ -676,23 +676,23 @@ var MAPS=[
     b.sign(15.9,8.4,'电梯 ↑');
     /* 家具 */
     [1.6,3.4,5.2].forEach(function(x){b.prop('bed',x,2.6,1.1,2.2);b.prop('bed',x,6.2,1.1,2.2)});
-    b.prop('table',9.6,3.6,2.6,1.3);b.prop('cabinet',8.3,1.25,2.2,0.8);b.prop('cabinet',12.2,6.9,1.5,0.8);
-    b.prop('shelf',18.3,1.25,4.6,0.8);b.prop('shelf',18.3,4.4,0.8,3.4);b.prop('counter',19.6,6.8,3,1);
+    b.prop('table',9.6,3.6,2.6,1.3);b.prop('cabinet',8,1,2.2,0.8);b.prop('cabinet',12.5,6.9,1.5,0.8);
+    b.prop('shelf',18,1,4.6,0.8);b.prop('shelf',18,5,0.8,2.2);b.prop('counter',19.6,6.8,2.8,1);
     [25.6,27.4,29.2].forEach(function(x){b.prop('bed',x,2.6,1.1,2.2)});
     b.prop('bed',27.4,6.2,1.1,2.2);b.prop('wheelchair',25.7,6.6,0.9,0.9);
-    [1.6,3.4,5.2].forEach(function(x){b.prop('bed',x,15.4,1.1,2.2);b.prop('bed',x,18.6,1.1,2.2)});
-    b.prop('crate',8.4,13.4,1.2,1.2);b.prop('crate',10,13.4,1.2,1.2);b.prop('crate',11.6,13.4,1.2,1.2);
-    b.prop('shelf',8.3,17.6,0.8,3);b.prop('shelf',12.9,16.4,0.8,3.4);
+    [1.6,3.4,5.2].forEach(function(x){b.prop('bed',x,15.4,1.1,2.2);b.prop('bed',x,18.8,1.1,2.2)});
+    b.prop('crate',8,13,1.2,1.2);b.prop('crate',9.2,13,1.2,1.2);b.prop('crate',10.4,13,1.2,1.2);
+    b.prop('shelf',8,18,0.8,3);b.prop('shelf',13.2,16.4,0.8,1.4);
     b.prop('counter',18.6,15.2,4,1.1);b.prop('desk',19.4,18.4,2.4,1.1);b.prop('chair',22.3,18.5,0.8,0.8);
-    b.prop('crate',25.5,14,1.3,1.3);b.prop('barrel',28.9,14,1,1);b.prop('barrel',28.9,15.3,1,1);
-    b.prop('table',26.6,18.2,2.8,1.2);b.prop('plant',2,10.25,0.7,0.7);b.prop('plant',29.3,10.25,0.7,0.7);
-    b.prop('wheelchair',12.6,10.3,0.9,0.9);
+    b.prop('crate',25,14,1.3,1.3);b.prop('barrel',29,14,1,1);b.prop('barrel',29,15,1,1);
+    b.prop('table',26.6,18.2,2.8,1.2);b.prop('plant',2,10,0.7,0.7);b.prop('plant',29.3,10,0.7,0.7);
+    b.prop('wheelchair',12.6,10,0.9,0.9);
     /* 病房门（门洞视觉） */
     b.doorsAt([[4,9,'h'],[20,9,'h'],[25,9,'h',3],[4,12,'h'],[20,12,'h'],[25,12,'h',3],
       [14,3,'v'],[14,6,'v'],[17,4,'v'],[17,7,'v'],[14,15,'v'],[14,18,'v'],[17,14,'v'],[17,17,'v'],
       [7,4,'v'],[24,5,'v'],[7,16,'v'],[24,17,'v']]);
     /* 柜子（躲藏） */
-    b.locker(6.05,1.15);b.locker(22.15,7.95);b.locker(12.95,19.9);b.locker(25.15,19.9);b.locker(8.6,10.05);b.locker(21.6,11.05);
+    b.locker(6.15,1);b.locker(23.15,8.15);b.locker(13.15,20.15);b.locker(25,20.15);b.locker(8.6,10);b.locker(21.6,11.15);
     /* 装饰 */
     b.decor('cross',15.95,5.5);b.decor('poster',4,9.5);b.decor('poster',27,12.5);b.decor('stain',10,10.9);
     b.decor('stain',20,7.5);b.decor('web',1.4,1.4);b.decor('web',30.5,20.5);
@@ -749,23 +749,23 @@ var MAPS=[
     function desks(x0,y0,cols,rows){for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)b.prop('desk',x0+i*1.9,y0+j*1.5,1.4,0.85)}
     desks(1.7,2.9,3,2);desks(9.7,2.9,2,2);desks(26.7,2.9,3,2);desks(26.7,19.7,3,1);
     b.decor('blackboard',4.5,1.35);b.decor('blackboard',11.5,1.35);b.decor('blackboard',29,1.35);b.decor('blackboard',29,18.35);
-    b.prop('shelf',19.3,1.25,4.8,0.8);b.prop('shelf',19.3,3.2,0.8,2.6);b.prop('table',20.6,4.2,2.6,1.2);
-    b.prop('piano',2,11.4,2.8,1.4);b.prop('chair',5.6,11.6,0.8,0.8);b.prop('chair',7,11.6,0.8,0.8);b.prop('chair',5.6,12.9,0.8,0.8);
-    b.prop('desk',11.6,11.8,2.6,1.1);b.prop('cabinet',13.6,10.25,1.3,0.8);b.prop('plant',11.3,12.9,0.7,0.7);
-    b.prop('desk',19.6,11.4,2.4,1);b.prop('desk',19.6,12.8,2.4,1);
-    b.prop('lab',24.6,11.3,3.2,1.2);b.prop('lab',28.6,11.3,3.2,1.2);b.prop('cabinet',30.6,10.25,2,0.8);
-    b.prop('table',1.8,19.8,3,1.2);b.prop('table',1.8,21,3,1.2);b.prop('counter',5.6,18.3,1.8,2.6);
-    b.prop('crate',9.4,18.4,1.2,1.2);b.prop('crate',10.9,18.4,1.2,1.2);b.prop('crate',12.4,18.4,1.2,1.2);
-    b.prop('shelf',9.3,20.6,0.8,1.6);b.prop('desk',20,19.9,2.6,1.1);b.prop('sofa',19.5,21.1,2.6,1);
-    b.prop('plant',2,7.3,0.7,0.7);b.prop('plant',31.3,7.3,0.7,0.7);b.prop('plant',2,15.3,0.7,0.7);b.prop('plant',31.3,15.3,0.7,0.7);
+    b.prop('shelf',19,1,4.8,0.8);b.prop('shelf',19,5,0.8,1);b.prop('table',20.6,4.2,2.6,1.2);
+    b.prop('piano',2,11.4,2.8,1.4);b.prop('chair',5.6,11.6,0.8,0.8);b.prop('chair',7,11.6,0.8,0.8);b.prop('chair',5.6,13.2,0.8,0.8);
+    b.prop('desk',11.6,11.8,2.6,1.1);b.prop('cabinet',13.7,10,1.3,0.8);b.prop('plant',11,13.3,0.7,0.7);
+    b.prop('desk',19.6,12,2.4,1);b.prop('desk',19.6,13,2.4,1);
+    b.prop('lab',24.6,11.3,3.2,1.2);b.prop('lab',28.6,11.3,3.2,1.2);b.prop('cabinet',31,10,2,0.8);
+    b.prop('table',1.8,19.6,3,1.2);b.prop('table',1.8,20.8,3,1.2);b.prop('counter',5.6,18,1.8,2.6);
+    b.prop('crate',9,18,1.2,1.2);b.prop('crate',12.8,18,1.2,1.2);b.prop('crate',12.8,19.2,1.2,1.2);
+    b.prop('shelf',9,20.4,0.8,1.6);b.prop('desk',20,19.9,2.6,1.1);b.prop('sofa',19.5,21,2.6,1);
+    b.prop('plant',2,7,0.7,0.7);b.prop('plant',31.3,7,0.7,0.7);b.prop('plant',2,15,0.7,0.7);b.prop('plant',31.3,15,0.7,0.7);
     /* 教室门（门洞视觉） */
     b.doorsAt([[4,6,'h'],[11,6,'h'],[22,6,'h'],[29,6,'h'],[6,9,'h'],[26,9,'h'],
       [5,14,'h'],[25,14,'h'],[4,17,'h'],[11,17,'h'],[22,17,'h'],[29,17,'h'],
       [15,3,'v'],[18,4,'v'],[8,3,'v'],[25,4,'v'],[15,12,'v'],[18,11,'v'],[10,12,'v'],
       [15,20,'v'],[25,20,'v']]);
     /* 储物柜 */
-    b.locker(6.6,7.05);b.locker(27.6,7.05);b.locker(6.6,16.05);b.locker(27.6,16.05);
-    b.locker(11.15,10.15);b.locker(23.05,18.15);b.locker(16.08,13.05);
+    b.locker(6.6,7);b.locker(27.6,7);b.locker(6.6,16.15);b.locker(27.6,16.15);
+    b.locker(11,10);b.locker(23.05,18);b.locker(16,13.05);
     b.decor('poster',12,7.5);b.decor('poster',22,15.5);b.decor('stain',17,12.5);b.decor('web',1.4,21.6);b.decor('web',32.5,1.4);
     /* 钥匙 ×3 */
     b.item(12.9,11.15,'办公室钥匙','抽屉里压着一张请假条，日期是三年前，批注只有两个字：「不准。」');
@@ -812,19 +812,19 @@ var MAPS=[
     b.sign(5.5,17.9,'厨房');b.sign(15.95,18.2,'门厅');b.sign(26.5,17.9,'柴房');
     b.sign(15.95,20.9,'大门 ↓');
     /* 家具 */
-    b.prop('bed',1.6,2.8,1.6,2.6);b.prop('cabinet',7.6,1.25,2,0.8);b.prop('table',4.6,4,2,1.1);
-    b.prop('altar',13.6,1.3,4.8,1.2);b.prop('table',14.6,3.9,2.8,1.1);
+    b.prop('bed',1.6,2.8,1.6,2.6);b.prop('cabinet',8,1,2,0.8);b.prop('table',4.6,4,2,1.1);
+    b.prop('altar',13.6,1,4.8,1.2);b.prop('table',14.6,3.9,2.8,1.1);
     b.decor('candle',14.2,2.9);b.decor('candle',17.7,2.9);
-    b.prop('desk',23.4,2.9,2.8,1.2);b.prop('shelf',28.9,1.25,1.8,0.8);b.prop('shelf',22.3,4.2,0.8,1.6);
+    b.prop('desk',23.4,2.9,2.8,1.2);b.prop('shelf',29.2,1,1.8,0.8);b.prop('shelf',22,4.8,0.8,1.2);
     b.prop('bed',1.6,9.4,1.6,2.6);b.prop('screen',5.4,9.8,2.6,0.7);b.prop('table',4.4,12.8,2.2,1.1);
-    b.prop('bed',28.8,9.4,1.6,2.6);b.prop('screen',23.9,12.8,2.6,0.7);b.prop('cabinet',22.3,8,1.8,0.8);
-    b.prop('stove',1.6,18.2,2.2,1.6);b.prop('counter',5.8,18.3,3,1);b.prop('barrel',2,20.6,1,1);b.prop('barrel',3.3,20.6,1,1);
-    b.prop('crate',23,18.3,1.3,1.3);b.prop('crate',24.6,18.3,1.3,1.3);b.prop('crate',23.8,19.9,1.3,1.3);
+    b.prop('bed',28.8,9.4,1.6,2.6);b.prop('screen',23.9,12.8,2.6,0.7);b.prop('cabinet',22,8,1.8,0.8);
+    b.prop('stove',1.6,18.2,2.2,1.6);b.prop('counter',5.8,18.3,3,1);b.prop('barrel',2,21,1,1);b.prop('barrel',3,21,1,1);
+    b.prop('crate',23,18.3,1.3,1.3);b.prop('crate',24.3,18.3,1.3,1.3);b.prop('crate',23.65,19.6,1.3,1.3);
     b.prop('barrel',29.4,18.4,1,1);b.prop('table',27.6,20.2,2.4,1.1);
     b.prop('table',12.2,18.6,1.8,1);b.prop('table',18,18.6,1.8,1);
     /* 天井 */
     b.prop('well',15.25,10.25,1.5,1.5);
-    b.prop('tree',11.7,7.7,1.3,1.3);b.prop('tree',19,13.2,1.3,1.3);
+    b.prop('tree',11.85,7.7,1.3,1.3);b.prop('tree',19,13.2,1.3,1.3);
     b.prop('table',12.4,13.4,1.8,1);b.prop('plant',19.2,7.6,0.8,0.8);b.prop('plant',11.8,14.2,0.8,0.8);
     b.decor('lantern',11.4,7.4);b.decor('lantern',20.6,7.4);b.decor('lantern',11.4,15.6);b.decor('lantern',20.6,15.6);
     b.decor('lantern',12,17.5);b.decor('lantern',20,17.5);b.decor('lantern',15.95,6.5);
@@ -834,8 +834,8 @@ var MAPS=[
       [10,3,'v'],[21,4,'v'],[10,19,'v'],[21,20,'v'],
       [4,6,'h'],[26,6,'h'],[5,16,'h'],[25,16,'h']]);
     /* 衣柜 */
-    b.locker(8.95,3.4);b.locker(22.15,1.15);b.locker(8.9,14.85);b.locker(22.15,14.85);
-    b.locker(8.9,20.9);b.locker(11.15,9.2);b.locker(20.0,9.2);
+    b.locker(9.15,3.4);b.locker(22,1);b.locker(9.15,15.15);b.locker(22,15.15);
+    b.locker(9.15,21.15);b.locker(11,9.2);b.locker(20.15,9.2);
     /* 镇宅之物 ×4 */
     b.item(1.8,1.8,'铜钥匙','枕头下压着一把铜钥匙，枕边还有一双绣花鞋，鞋尖朝着床。');
     b.item(15.95,3.15,'八卦镜','祠堂供桌上的八卦镜蒙着灰，擦开的瞬间，镜子里好像多了一个人。');
@@ -1098,10 +1098,11 @@ function newGame(mapIdx,restore){
     mapIdx:mapIdx,def:def,b:b,exit:built.exit,spawn:built.spawn,
     time:0,over:false,paused:false,mapOpen:false,
     player:{x:built.spawn.x,y:built.spawn.y,r:17,dir:-Math.PI/2,moving:false,speedNow:0,
-      crouch:false,hidden:false,hiddenLocker:null,battery:100,stamina:100,exhausted:false,light:true,stepAcc:0,walkPhase:0},
+      crouch:false,hidden:false,hiddenLocker:null,battery:100,stamina:100,exhausted:false,light:true,stepAcc:0,walkPhase:0,
+      stuckT:0,stuckX:0,stuckY:0,rescue:null,rescueCd:0},
     monster:{x:built.monster.x,y:built.monster.y,r:19,dir:Math.PI/2,state:'patrol',wpIdx:0,
       path:[],pathI:0,repath:0,loseTimer:0,lastKnown:null,searchTimer:0,stepAcc:0,walkPhase:0,speedNow:0,hearCooldown:0,
-      patrolTimer:2+Math.random()*2,pauseTimer:0,pauseDir:Math.PI/2,lastTarget:null,roomCd:0},
+      patrolTimer:2+Math.random()*2,pauseTimer:0,pauseDir:Math.PI/2,lastTarget:null,roomCd:0,stuckT:0,stuckX:0,stuckY:0},
     itemsGot:0,itemsTotal:b.items.length,
     cam:{x:built.spawn.x,y:built.spawn.y,shake:0},
     scareTimer:26+Math.random()*18,blackout:0,flicker:0,shadow:null,whisperCd:0,
@@ -1175,9 +1176,18 @@ function showScreen(name){
 }
 
 /* ============================== 碰撞与寻路 ============================== */
+/* 家具碰撞盒比画面内缩一点：贴着书架/桌椅走时脚边留出余量，边角更好绕；
+   墙和柜子不内缩。书架等家具已贴墙或拉开净宽，不再留能挤进去的窄缝。 */
+var PROP_INSET=6;
 function solidRects(){
-  var r=G.b.walls.concat(G.b.props);
+  if(G.b._solids)return G.b._solids;
+  var r=G.b.walls.slice();
+  G.b.props.forEach(function(pr){
+    r.push({x:pr.x+PROP_INSET,y:pr.y+PROP_INSET,
+      w:Math.max(10,pr.w-PROP_INSET*2),h:Math.max(10,pr.h-PROP_INSET*2)});
+  });
   G.b.lockers.forEach(function(l){r.push(l)});
+  G.b._solids=r;
   return r;
 }
 var grid=null,gridW=0,gridH=0;var CELL=32;
@@ -1225,11 +1235,15 @@ function findPath(sx,sy,tx,ty){
   /* 路径平滑：能直达就跳过中间点 */
   var smooth=[],from={x:sx,y:sy};
   for(var j=0;j<path.length;j++){
-    if(j===path.length-1||!lineClear(from.x,from.y,path[j+1].x,path[j+1].y,16)){
+    /* 平滑抄近路时墙和家具都算：只看墙会让怪物抄进书架正面顶着磨 */
+    if(j===path.length-1||!segmentClearSolids(from.x,from.y,path[j+1].x,path[j+1].y,12)){
       smooth.push(path[j]);from=path[j];
     }
   }
-  smooth.push({x:tx,y:ty});
+  /* 目标点若落在家具里（如随机查看点），停在最近的空地格，不让怪物顶着书架磨；
+     目标在附近或直线不穿固体时才补上精确落点 */
+  if(isFreeSpot(tx,ty,14,0)&&(dist(from.x,from.y,tx,ty)<76||
+     segmentClearSolids(from.x,from.y,tx,ty,2)))smooth.push({x:tx,y:ty});
   return smooth;
 }
 function segRect(x1,y1,x2,y2,r,pad){
@@ -1247,28 +1261,125 @@ function lineClear(x1,y1,x2,y2,pad){
   for(var i=0;i<walls.length;i++)if(segRect(x1,y1,x2,y2,walls[i],pad||0))return false;
   return true;
 }
+/* 圆 vs 矩形的穿透深度与推出方向；不重叠时 pen<=0 */
+function circlePen(e,r){
+  var nx=clamp(e.x,r.x,r.x+r.w),ny=clamp(e.y,r.y,r.y+r.h);
+  var dx=e.x-nx,dy=e.y-ny,d2=dx*dx+dy*dy;
+  if(d2>0.0001){
+    var d=Math.sqrt(d2);
+    return{pen:e.r-d,nx:dx/d,ny:dy/d};
+  }
+  /* 圆心在矩形内：从最近的边推出 */
+  var left=e.x-r.x,right=r.x+r.w-e.x,top=e.y-r.y,bottom=r.y+r.h-e.y;
+  var m=Math.min(left,right,top,bottom);
+  if(m===left)return{pen:e.r+left,nx:-1,ny:0};
+  if(m===right)return{pen:e.r+right,nx:1,ny:0};
+  if(m===top)return{pen:e.r+top,nx:0,ny:-1};
+  return{pen:e.r+bottom,nx:0,ny:1};
+}
+/* 迭代推出最深穿透：贴墙/贴家具时只抵消法向分量，切向保留，
+   所以沿书架边走能顺滑滑动、绕过边角，不会整轴冻结。
+   返回剩余穿透深度（窄缝里两边互相顶，深度降不下去）。 */
+function resolveOverlap(e,rects){
+  var worst=0;
+  for(var iter=0;iter<10;iter++){
+    worst=0;var wx=0,wy=0;
+    for(var i=0;i<rects.length;i++){
+      var cp=circlePen(e,rects[i]);
+      if(cp.pen>worst){worst=cp.pen;wx=cp.nx;wy=cp.ny}
+    }
+    if(worst<=0.05)return worst;
+    e.x+=wx*worst;e.y+=wy*worst;
+    e.x=clamp(e.x,TILE+e.r,G.b.w*TILE-TILE-e.r);
+    e.y=clamp(e.y,TILE+e.r,G.b.h*TILE-TILE-e.r);
+  }
+  worst=0;
+  for(var j=0;j<rects.length;j++){
+    var cp2=circlePen(e,rects[j]);
+    if(cp2.pen>worst)worst=cp2.pen;
+  }
+  return worst;
+}
 function moveEntity(e,dx,dy){
-  var rects=solidRects(),prevX=e.x,prevY=e.y;
-  e.x+=dx;
-  rects.forEach(function(r){
-    var nx=clamp(e.x,r.x,r.x+r.w),ny=clamp(e.y,r.y,r.y+r.h);
-    if(dist(e.x,e.y,nx,ny)<e.r){
-      if(prevX<=r.x)e.x=r.x-e.r;
-      else if(prevX>=r.x+r.w)e.x=r.x+r.w+e.r;
-      else e.x=prevX;
+  var rects=solidRects();
+  if(!dx&&!dy){resolveOverlap(e,rects);return}
+  /* 分小步移动，疾跑也不会一步跨进家具/窄缝深处 */
+  var steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/7));
+  for(var s=0;s<steps;s++){
+    var sx=dx/steps,sy=dy/steps,ox=e.x,oy=e.y;
+    e.x+=sx;e.y+=sy;
+    e.x=clamp(e.x,TILE+e.r,G.b.w*TILE-TILE-e.r);
+    e.y=clamp(e.y,TILE+e.r,G.b.h*TILE-TILE-e.r);
+    if(resolveOverlap(e,rects)>0.7){
+      /* 剩余穿透降不下去 = 正往比身体还窄的缝里挤。
+         先试只滑一个轴（沿缝口/墙边蹭过去），都不行就停在缝外，
+         绝不把人塞进出不来的口袋。 */
+      e.x=ox+sx;e.y=oy;
+      e.x=clamp(e.x,TILE+e.r,G.b.w*TILE-TILE-e.r);
+      if(resolveOverlap(e,rects)>0.7){
+        e.x=ox;e.y=oy+sy;
+        e.y=clamp(e.y,TILE+e.r,G.b.h*TILE-TILE-e.r);
+        if(resolveOverlap(e,rects)>0.7){
+          e.x=ox;e.y=oy;
+          resolveOverlap(e,rects); /* 起点本就嵌在固体里时（旧存档）尽量推出 */
+        }
+      }
     }
-  });
-  e.y+=dy;
-  rects.forEach(function(r){
-    var nx=clamp(e.x,r.x,r.x+r.w),ny=clamp(e.y,r.y,r.y+r.h);
-    if(dist(e.x,e.y,nx,ny)<e.r){
-      if(prevY<=r.y)e.y=r.y-e.r;
-      else if(prevY>=r.y+r.h)e.y=r.y+r.h+e.r;
-      else e.y=prevY;
+  }
+}
+/* 线段是否穿过固体本体（pad 为负时允许贴边擦过，但不许穿墙/穿家具） */
+function segmentClearSolids(x1,y1,x2,y2,pad,ignore){
+  var rects=solidRects();
+  for(var i=0;i<rects.length;i++){
+    if(ignore&&ignore.indexOf(rects[i])>=0)continue;
+    if(segRect(x1,y1,x2,y2,rects[i],pad||0))return false;
+  }
+  return true;
+}
+/* 身体四周哪些方向被固体贴住（判断是不是真被夹住，而非单纯顶墙） */
+function blockedSides(e){
+  var sides={l:false,r:false,u:false,d:false},rects=solidRects();
+  for(var i=0;i<rects.length;i++){
+    var rc=rects[i];
+    var nx=clamp(e.x,rc.x,rc.x+rc.w),ny=clamp(e.y,rc.y,rc.y+rc.h);
+    var dx=nx-e.x,dy=ny-e.y;
+    if(Math.sqrt(dx*dx+dy*dy)>e.r+5)continue;
+    if(Math.abs(dx)>=Math.abs(dy)){if(dx<0)sides.l=true;else if(dx>0)sides.r=true}
+    else{if(dy<0)sides.u=true;else if(dy>0)sides.d=true}
+  }
+  return sides;
+}
+function isWedged(e){
+  if(spotClearance(e.x,e.y,e.r)<-1)return true; /* 已嵌进固体 */
+  var sd=blockedSides(e);
+  var n=(sd.l?1:0)+(sd.r?1:0)+(sd.u?1:0)+(sd.d?1:0);
+  return (sd.l&&sd.r)||(sd.u&&sd.d)||n>=3; /* 对夹或三面围住才算卡位 */
+}
+/* 在附近找确认空着、且直线过去不穿固体的落点（防卡自救/旧存档脱困）。
+   preferX/Y 为期望方向（玩家输入方向），只作优选不强求。 */
+function findEscapeSpot(e,preferX,preferY,maxDist){
+  var lim=maxDist||120;
+  /* 第一遍严格不穿任何固体；若人已嵌进家具/墙里（旧存档），
+     第二遍允许穿出当前正嵌着的那几块——总得从里面出来，但不穿别的。 */
+  var penetrated=solidRects().filter(function(rc){return circlePen(e,rc).pen>0});
+  for(var pass=0;pass<2;pass++){
+    var best=null,bestScore=1e18,ignore=pass?penetrated:null;
+    if(pass&&!penetrated.length)break;
+    for(var dy=-lim;dy<=lim;dy+=8)for(var dx=-lim;dx<=lim;dx+=8){
+      var d=Math.sqrt(dx*dx+dy*dy);
+      if(d<24||d>lim)continue;
+      var x=e.x+dx,y=e.y+dy;
+      if(!isFreeSpot(x,y,e.r,3))continue;
+      var clear=spotClearance(x,y,e.r);
+      if(clear<6)continue; /* 落点本身要宽敞，别从一个口袋挪进另一个 */
+      if(!segmentClearSolids(e.x,e.y,x,y,-3,ignore))continue;
+      var align=(preferX||preferY)?(dx*preferX+dy*preferY)/d:0;
+      var score=d-align*34-Math.min(clear,40)*0.6;
+      if(score<bestScore){bestScore=score;best={x:x,y:y}}
     }
-  });
-  e.x=clamp(e.x,TILE+e.r,G.b.w*TILE-TILE-e.r);
-  e.y=clamp(e.y,TILE+e.r,G.b.h*TILE-TILE-e.r);
+    if(best)return best;
+  }
+  return null;
 }
 /* 某点放半径 r 的圆是否空着（不碰墙/家具/柜子，且在地图内）；margin 为额外余量 */
 function isFreeSpot(x,y,r,margin){
@@ -1314,19 +1425,23 @@ function findLockerExit(l,p){
   var cell=nearestFree(Math.floor(cx/CELL),Math.floor(cy/CELL));
   return{x:cell[0]*CELL+CELL/2,y:cell[1]*CELL+CELL/2};
 }
-/* 万一玩家中心陷进固体（旧存档/异常位置），挪到最近空地，杜绝卡死 */
+/* 万一玩家陷进固体/窄缝（旧存档位置、异常落点），挪到附近确认空着处，
+   路径不穿墙不穿家具，杜绝卡死。正常游玩时穿透≈0，不会触发。 */
 function resolvePlayerStuck(){
   var p=G.player;
   if(p.hidden)return;
   if(spotClearance(p.x,p.y,p.r)>-2)return;
-  var best=null,bd=1e9;
+  var spot=findEscapeSpot(p,0,0,224);
+  if(spot){p.x=spot.x;p.y=spot.y;p.rescue=null;p.stuckT=0;return}
+  /* 兜底：实在找不到不穿固体的落点时，退回最近空地（总比卡死强） */
+  var best=null,bd=1e18;
   for(var dy=-192;dy<=192;dy+=16)for(var dx=-192;dx<=192;dx+=16){
     var x=p.x+dx,y=p.y+dy;
     if(!isFreeSpot(x,y,p.r,2))continue;
     var d=dx*dx+dy*dy;
     if(d<bd){bd=d;best={x:x,y:y}}
   }
-  if(best){p.x=best.x;p.y=best.y}
+  if(best){p.x=best.x;p.y=best.y;p.rescue=null;p.stuckT=0}
 }
 
 /* ============================== 输入 ============================== */
@@ -1707,6 +1822,26 @@ function updateMonster(dt){
       }
     }
   }
+  /* 怪物防卡：沿路径走却半天不动（顶着书架/家具），跳过该路点并重新寻路；
+     若已嵌进固体，先挪到附近空地。巡逻停顿张望时不算卡。 */
+  var mTrying=m.path.length&&m.pathI<m.path.length&&!(m.state==='patrol'&&m.pauseTimer>0);
+  if(mTrying){
+    if(m.stuckT===0){m.stuckX=m.x;m.stuckY=m.y}
+    m.stuckT+=dt;
+    if(m.stuckT>=0.65){
+      if(dist(m.x,m.y,m.stuckX,m.stuckY)<6){
+        if(spotClearance(m.x,m.y,m.r)<-2){
+          var mSpot=findEscapeSpot(m,0,0,160);
+          if(mSpot){m.x=mSpot.x;m.y=mSpot.y}
+        }
+        m.pathI++;
+        if(m.pathI>=m.path.length){m.path=[];m.pathI=0;m.repath=0;
+          if(m.state==='patrol'){m.justArrived=false;m.patrolTimer=0.2}}
+        else m.repath=Math.min(m.repath,0.2);
+      }
+      m.stuckT=0;m.stuckX=m.x;m.stuckY=m.y;
+    }
+  }else m.stuckT=0;
   /* 抓人（出柜后短暂宽限，避免落点贴着怪物被秒抓） */
   if(!p.hidden&&!(p.graceTimer>0)&&dToP<36&&!G.over)caught();
 }
@@ -1723,7 +1858,16 @@ function updatePlayer(dt){
   var wantSprint=v.sprint&&!p.crouch&&!p.exhausted&&p.stamina>1;
   var speed=p.crouch?96:(wantSprint?288:178);
   if(p.exhausted&&!p.crouch)speed=140;
-  if(p.moving){
+  if(p.rescueCd>0)p.rescueCd-=dt;
+  if(p.rescue){
+    /* 防卡自救滑行：沿预先确认不穿固体的直线挪到空地，不发脚步声、不惊动怪物 */
+    var rdx=p.rescue.x-p.x,rdy=p.rescue.y-p.y,rd=Math.sqrt(rdx*rdx+rdy*rdy);
+    var rstep=Math.min(rd,270*dt);
+    if(rd>0.5){p.x+=rdx/rd*rstep;p.y+=rdy/rd*rstep}
+    p.speedNow=rstep/Math.max(dt,0.001);p.moving=true;
+    p.walkPhase+=dt*9;
+    if(rd<=Math.max(2,rstep)){p.rescue=null;p.stuckT=0;p.stuckX=p.x;p.stuckY=p.y}
+  }else if(p.moving){
     p.dir=Math.atan2(v.y,v.x);
     var ox=p.x,oy=p.y;
     moveEntity(p,v.x*speed*dt,v.y*speed*dt);
@@ -1738,6 +1882,26 @@ function updatePlayer(dt){
       if(G.monster.hearCooldown<=0){makeNoise(noiseR);G.monster.hearCooldown=0.35}
     }
   }else p.speedNow=0;
+  /* 防卡自救：持续推摇杆/按键却几乎不动、且确实被家具对夹时，
+     自动滑到附近确认空着的位置。单纯顶着墙走不会触发。 */
+  if(!p.rescue&&p.rescueCd<=0){
+    if(mag>0.35){
+      if(p.stuckT===0){p.stuckX=p.x;p.stuckY=p.y}
+      p.stuckT+=dt;
+      if(p.stuckT>=0.5){
+        var moved=dist(p.x,p.y,p.stuckX,p.stuckY);
+        if(moved<7&&isWedged(p)){
+          var spot=findEscapeSpot(p,v.x/mag,v.y/mag,120);
+          /* 不往怪物脸上送：落点不能比现在离怪物更近（除非本来就很远） */
+          if(spot&&dist(spot.x,spot.y,G.monster.x,G.monster.y)>=
+             Math.min(dist(p.x,p.y,G.monster.x,G.monster.y)-10,150)){
+            p.rescue=spot;p.rescueCd=1.6;
+          }
+        }
+        p.stuckT=0;p.stuckX=p.x;p.stuckY=p.y;
+      }
+    }else p.stuckT=0;
+  }
   /* 体力 */
   if(wantSprint&&p.moving){p.stamina-=23*dt;if(p.stamina<=0){p.stamina=0;p.exhausted=true}}
   else{p.stamina+=15*dt;if(p.stamina>28)p.exhausted=false}
